@@ -379,33 +379,42 @@ export function normalizeUser(raw: unknown, fallbackUsername?: string): TwitterU
   };
 }
 
-export function normalizeTweet(raw: unknown): TwitterTweet | null {
-  const root = asRecord(raw);
-  if (!root) return null;
+/** X still returns created_at like "Wed Nov 11 18:49:49 +0000 2026". */
+function tweetCreatedAtIso(value: string): string {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
+}
 
-  const candidates = [
-    root,
-    asRecord(root.legacy),
-    asRecord(root.tweet),
-    asRecord(asRecord(root.tweet)?.legacy),
-    asRecord(asRecord(root.content)?.itemContent)?.tweet_results &&
-      asRecord(asRecord(asRecord(asRecord(root.content)?.itemContent)?.tweet_results)?.result),
-    asRecord(asRecord(root.result)?.legacy),
-  ].filter(Boolean) as Record<string, unknown>[];
+/**
+ * GraphQL Tweet results put snowflake id on `rest_id` and text/metrics on `legacy`.
+ * Newer payloads often omit `legacy.id_str`. Bare NoteTweet/card nodes also have
+ * `text` + `rest_id` but are not posts — require `legacy` so we don't emit those.
+ */
+function normalizeTweetResult(node: Record<string, unknown>): TwitterTweet | null {
+  // TweetWithVisibilityResults { tweet: { rest_id, legacy } }
+  if (!asRecord(node.legacy) && asRecord(node.tweet)) {
+    return normalizeTweetResult(asRecord(node.tweet)!);
+  }
 
-  const node = candidates.find((c) => c.full_text || c.text || c.id_str || c.id) ?? candidates[0];
-  if (!node) return null;
+  const legacy = asRecord(node.legacy);
+  if (!legacy) return null;
 
-  const legacy = asRecord(node.legacy) ?? node;
-  const id = pickString(legacy.id_str, legacy.id, legacy.rest_id);
   const text = pickString(legacy.full_text, legacy.text);
-  if (!id || !text) return null;
+  const id = pickString(
+    node.rest_id,
+    legacy.id_str,
+    legacy.id,
+    legacy.conversation_id_str
+  );
+  const createdRaw = pickString(legacy.created_at);
+  if (!id || !text || !createdRaw) return null;
+  if (!/^\d{5,}$/.test(id)) return null;
 
   return {
     id,
     text,
     author_id: pickString(legacy.user_id_str, legacy.author_id, legacy.user_id),
-    created_at: pickString(legacy.created_at) || new Date().toISOString(),
+    created_at: tweetCreatedAtIso(createdRaw),
     public_metrics: {
       retweet_count: pickNumber(legacy.retweet_count),
       reply_count: pickNumber(legacy.reply_count),
@@ -413,6 +422,30 @@ export function normalizeTweet(raw: unknown): TwitterTweet | null {
       quote_count: pickNumber(legacy.quote_count),
     },
   };
+}
+
+export function normalizeTweet(raw: unknown): TwitterTweet | null {
+  const root = asRecord(raw);
+  if (!root) return null;
+
+  const candidates = [
+    root,
+    asRecord(root.tweet),
+    asRecord(root.result),
+    asRecord(asRecord(root.result)?.tweet),
+    asRecord(asRecord(asRecord(root.content)?.itemContent)?.tweet_results)?.result,
+    asRecord(
+      asRecord(
+        asRecord(asRecord(asRecord(root.content)?.itemContent)?.tweet_results)?.result
+      )?.tweet
+    ),
+  ].filter(Boolean) as Record<string, unknown>[];
+
+  for (const node of candidates) {
+    const tweet = normalizeTweetResult(node);
+    if (tweet) return tweet;
+  }
+  return null;
 }
 
 export function extractTweetsFromResponse(raw: unknown): TwitterTweet[] {
