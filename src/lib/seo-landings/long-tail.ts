@@ -1462,9 +1462,9 @@ def xflux_webhook():
     slug: "free-x-api",
     path: "/free-x-api",
     primaryKeyword: "free x api",
-    title: "X API Free — Free X API Key, 1,000 Calls, No Card",
+    title: "Free X API Key — 1,000 Calls/Month, No Credit Card",
     description:
-      "X API free / free X API / Twitter API free: 1,000 calls/month, free X API key, 1 monitor — no credit card. Profiles, search, timelines. Live webhooks on Starter.",
+      "X API free without a card: get a free X API key, 1,000 calls/month + 1 monitor. Profiles, search, timelines. Live Slack/Discord webhooks on Starter.",
     keywords: [
       "free x api",
       "x api free",
@@ -1475,13 +1475,14 @@ def xflux_webhook():
       "x api free tier",
       "x free api",
       "api twitter free",
+      "is twitter api free",
     ],
     badge: "Free tier",
-    h1: "X API free — key with no credit card",
+    h1: "Free X API key — 1,000 calls, no card",
     verdict:
       "XFlux Free: 1,000 API calls/month, 1 monitor, no card. Read-only public X/Twitter data.",
     subtitle:
-      "For x api free / free x api / twitter api free searches. Same key works for REST and MCP (`@xflux/xflux-mcp-server`). Live signed webhooks start on Starter ($19/mo). Pricing detail: /docs/compare/pricing.",
+      "Built for free x api / x api free / free twitter api searches. Same key works for REST and MCP (`@xflux/xflux-mcp-server`). Live signed webhooks start on Starter ($19/mo). Walkthrough: /blog/free-x-api-1000-calls.",
     registerSrc: "seo_free_x_api",
     facts: [
       {
@@ -1562,7 +1563,8 @@ def xflux_webhook():
       },
     ],
     related: [
-      { href: "/blog/twitter-api-free-tier", label: "Free tier blog" },
+      { href: "/blog/free-x-api-1000-calls", label: "Free X API key walkthrough" },
+      { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux" },
       { href: "/pricing", label: "Pricing" },
       { href: "/docs/compare/pricing", label: "vs official pricing" },
       { href: "/twitter-search-api", label: "Search API" },

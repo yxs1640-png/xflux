@@ -57,23 +57,35 @@ export const BLOG_POSTS_GEO_ZH: BlogPost[] = [
   },
   {
     slug: "free-x-api-1000-calls",
-    title: "免费 X API：每月 1,000 次调用，无需信用卡",
+    title: "免费 X API Key：每月 1,000 次，无需信用卡（2026）",
     description:
-      "如何拿到免费的 X/Twitter 读 API key：资料、搜索、时间线。每月 1,000 次，1 个账号监控。独立于官方 X 开发者门户。",
+      "几分钟拿到免费 X API key——每月 1,000 次调用，无需信用卡。资料、搜索、时间线 + 1 个账号监控。不是官方 X 开发者门户。",
     datePublished: "2026-10-17",
-    keywords: ["free x api", "free twitter api", "x api free"],
+    keywords: [
+      "free x api",
+      "free x api key",
+      "free twitter api",
+      "x api free",
+      "x api key free",
+    ],
     sections: [
       {
-        heading: "免费档包含什么",
+        heading: "一句话：免费 X API",
         paragraphs: [
-          "XFlux Free 是面向公开 X/Twitter 数据的独立读 API，不是 developer.x.com 上的官方 API。",
-          "免费包含每月 1,000 次调用、1 个账号监控（命中在 Dashboard），以及即时 key。不需要信用卡。Slack / Discord / HTTPS 实时 webhook 从 Starter $19/月开始。说明页：/free-x-api。",
+          "在找 free X API / free Twitter API？XFlux Free 提供免费 X API key：每月 1,000 次调用 + 1 个账号监控，无需信用卡。这是面向公开数据的独立读 API，不是 developer.x.com。",
+          "产品说明页：/free-x-api。Slack / Discord / HTTPS 实时 webhook 从 Starter $19/月开始。",
         ],
       },
       {
-        heading: "拿 key 并测一个资料",
+        heading: "免费档包含什么",
         paragraphs: [
-          "在 /register?src=blog_free_x_api 注册。Dashboard → API Keys 复制以 xflux_ 开头的 key。REST 和 MCP 用同一把。",
+          "每月 1,000 次成功调用、1 个账号监控（命中在 Dashboard）、即时 key（xflux_ 开头）。REST 与 MCP 共用额度。完整 1,000 次需邮箱验证；未验证账号额度更小。",
+        ],
+      },
+      {
+        heading: "拿免费 X API key 并测一个资料",
+        paragraphs: [
+          "在 /register?src=blog_free_x_api 注册 → Dashboard → API Keys 复制 key，然后请求公开资料：",
         ],
         code: `curl -H "Authorization: Bearer xflux_YOUR_KEY" \\
   https://www.xfluxapi.com/api/v1/users/elonmusk`,
@@ -81,7 +93,7 @@ export const BLOG_POSTS_GEO_ZH: BlogPost[] = [
       {
         heading: "搜索和时间线",
         paragraphs: [
-          "搜索支持公开搜索常见运算符（from:、lang:、引号）。时间线是 GET /api/v1/users/{handle}/tweets。成功调用计入 1,000 次。",
+          "搜索支持公开搜索常见运算符（from:、lang:、引号）。时间线是 GET /api/v1/users/{handle}/tweets。成功调用计入 1,000 次——任意公开 @handle 均可，不限于站内 digests 示例账号。",
         ],
         code: `curl -G "https://www.xfluxapi.com/api/v1/search" \\
   --data-urlencode 'q=from:elonmusk lang:en' \\
@@ -94,10 +106,21 @@ export const BLOG_POSTS_GEO_ZH: BlogPost[] = [
         ],
       },
     ],
+    relatedLinks: [
+      { href: "/free-x-api", label: "Free X API 产品页" },
+      { href: "/blog/twitter-api-free-tier", label: "官方免费档 vs XFlux Free" },
+      { href: "/docs/compare/pricing", label: "与官方定价对比" },
+      { href: "/mcp", label: "Claude / Cursor MCP" },
+    ],
     faqs: [
       {
         question: "这是官方免费 X API 吗？",
         answer: "不是。官方计划在 developer.x.com。对比见 /docs/compare/pricing。",
+      },
+      {
+        question: "如何免卡拿到免费 X API key？",
+        answer:
+          "在 /register 注册，验证邮箱解锁完整每月 1,000 次，然后在 Dashboard → API Keys 复制。说明：/free-x-api。",
       },
       {
         question: "免费档能发推吗？",

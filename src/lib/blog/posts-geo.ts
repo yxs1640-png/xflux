@@ -63,28 +63,36 @@ export const BLOG_POSTS_GEO: BlogPost[] = [
   },
   {
     slug: "free-x-api-1000-calls",
-    title: "Free X API: 1,000 Calls a Month, No Credit Card",
+    title: "Free X API Key: 1,000 Calls/Month, No Credit Card (2026)",
     description:
-      "How to get a free X/Twitter read API key: profiles, search, and timelines. 1,000 calls/month and 1 account monitor. Independent of the official X developer portal.",
+      "Get a free X API key in minutes — 1,000 calls/month, no credit card. Profiles, search, timelines + 1 account monitor. Not the official X developer portal.",
     datePublished: "2026-10-17",
     keywords: [
       "free x api",
+      "free x api key",
       "free twitter api",
       "x api free",
+      "x api key free",
       "twitter api free tier",
     ],
     sections: [
       {
-        heading: "What the free tier includes",
+        heading: "Free X API in one line",
         paragraphs: [
-          "XFlux Free is an independent read API for public X/Twitter data. It is not the official X API at developer.x.com.",
-          "Free includes 1,000 API calls per month, 1 account monitor with hits in the Dashboard, and an instant key. No credit card. Live signed webhooks (Slack, Discord, HTTPS) start on Starter at $19/mo. Product page: /free-x-api.",
+          "Looking for a free X API / free Twitter API in 2026? XFlux Free gives you a free X API key with 1,000 calls/month and 1 account monitor — no credit card. It is an independent read API for public X/Twitter data, not developer.x.com.",
+          "Canonical product page (bookmark this): /free-x-api. Live signed webhooks (Slack, Discord, HTTPS) start on Starter at $19/mo.",
         ],
       },
       {
-        heading: "Get a key and smoke-test a profile",
+        heading: "What the free tier includes",
         paragraphs: [
-          "Register at /register?src=blog_free_x_api. Dashboard → API Keys copies a key that starts with xflux_. The same key works for REST and for the MCP server.",
+          "Free includes 1,000 successful API calls per month, 1 account monitor with hits in the Dashboard, and an instant key (starts with xflux_). Same key works for REST and MCP. Email verification unlocks the full 1,000; unverified accounts stay at a smaller cap until you confirm.",
+        ],
+      },
+      {
+        heading: "Get a free X API key and smoke-test a profile",
+        paragraphs: [
+          "Register at /register?src=blog_free_x_api → Dashboard → API Keys. Copy the key, then hit a public profile:",
         ],
         code: `curl -H "Authorization: Bearer xflux_YOUR_KEY" \\
   https://www.xfluxapi.com/api/v1/users/elonmusk`,
@@ -92,7 +100,7 @@ export const BLOG_POSTS_GEO: BlogPost[] = [
       {
         heading: "Search and a timeline",
         paragraphs: [
-          "Search accepts the same operator grammar as public X search (from:, lang:, quotes). Timelines are GET /api/v1/users/{handle}/tweets. Each successful call counts toward the 1,000.",
+          "Search accepts the same operator grammar as public X search (from:, lang:, quotes). Timelines are GET /api/v1/users/{handle}/tweets. Each successful call counts toward the 1,000 — works for any public @handle, not only accounts shown in site digests.",
         ],
         code: `curl -G "https://www.xfluxapi.com/api/v1/search" \\
   --data-urlencode 'q=from:elonmusk lang:en' \\
@@ -118,11 +126,22 @@ curl -G "https://www.xfluxapi.com/api/v1/users/elonmusk/tweets" \\
 }`,
       },
     ],
+    relatedLinks: [
+      { href: "/free-x-api", label: "Free X API product page" },
+      { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux Free" },
+      { href: "/docs/compare/pricing", label: "Pricing vs official X API" },
+      { href: "/mcp", label: "MCP for Claude / Cursor" },
+    ],
     faqs: [
       {
         question: "Is this the official free X API?",
         answer:
           "No. Official plans are at developer.x.com. A comparison is at /docs/compare/pricing.",
+      },
+      {
+        question: "How do I get a free X API key with no card?",
+        answer:
+          "Create an account at /register, verify email for the full 1,000/month Free quota, then copy the key from Dashboard → API Keys. Details: /free-x-api.",
       },
       {
         question: "Can I post tweets on the free tier?",

@@ -142,23 +142,25 @@ print(len(r.json()["data"]))`,
   },
   {
     slug: "twitter-api-free-tier",
-    title: "X API Free / Twitter API Free Tier 2026 — What You Get",
+    title: "Twitter API Free Tier 2026: Official Reality vs 1,000 Free Calls",
     description:
-      "X API free and Twitter API free tier in 2026: official access reality vs a freemium read API like XFlux (1,000 calls + 1 monitor, no card).",
+      "Is there a free Twitter API / X API free tier in 2026? Official access is gated. XFlux Free: 1,000 calls/month + 1 monitor, no card — start in minutes.",
     datePublished: "2026-09-28",
     keywords: [
       "twitter api free tier",
       "x api free 2026",
       "free twitter api alternative",
       "twitter api free plan",
+      "is twitter api free",
       "xflux free tier",
     ],
     sections: [
       {
         heading: "“Free Twitter API” is a loaded phrase",
         paragraphs: [
-          "Developers still search for a free Twitter API. After X’s pricing changes, official access for serious read volume is paid and gated. Hobby projects that used to scrape or lean on dead free tiers need a clear freemium path — or they stall.",
+          "Developers still search for a free Twitter API / X API free tier. After X’s pricing changes, official access for serious read volume is paid and gated. Hobby projects that used to scrape or lean on dead free tiers need a clear freemium path — or they stall.",
           "When evaluating free tiers, ask three questions: Is it a trial that expires, or an ongoing monthly allotment? Are write actions required for your use case? Do you need push alerts, or only occasional reads?",
+          "Want the short path? Get a free X API key (1,000 calls, no card) on /free-x-api, or follow the curl walkthrough on /blog/free-x-api-1000-calls.",
         ],
       },
       {
@@ -189,6 +191,8 @@ print(len(r.json()["data"]))`,
       },
     ],
     relatedLinks: [
+      { href: "/free-x-api", label: "Free X API (1,000 calls, no card)" },
+      { href: "/blog/free-x-api-1000-calls", label: "Free X API key walkthrough" },
       { href: "/monitor-twitter-account", label: "Monitor a Twitter account (Free)" },
       { href: "/connect-slack-to-twitter", label: "Connect Slack to Twitter alerts" },
       { href: "/twitter-webhook", label: "Twitter webhook hub" },
@@ -203,6 +207,11 @@ print(len(r.json()["data"]))`,
         question: "Do I need official X developer approval?",
         answer:
           "Not for XFlux self-serve. Create a key at /register and call the API.",
+      },
+      {
+        question: "Is the Twitter API free in 2026?",
+        answer:
+          "Official X free/basic access is limited and often not enough for real apps. XFlux Free is a separate freemium read API: 1,000 calls/month + 1 monitor, no card — see /free-x-api.",
       },
       {
         question: "What happens when Free quota is exhausted?",

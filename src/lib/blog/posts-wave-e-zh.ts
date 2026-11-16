@@ -134,23 +134,25 @@ print(len(r.json()["data"]))`,
   },
   {
     slug: "twitter-api-free-tier",
-    title: "X API Free / Twitter API 免费档 2026：你实际能得到什么",
+    title: "Twitter API 免费档 2026：官方现实 vs 每月 1,000 次免费调用",
     description:
-      "X API free、Twitter API free 在 2026：官方准入现实 vs XFlux 等 freemium（1,000 次调用 + 1 个 monitor，无需信用卡）。",
+      "2026 还有 free Twitter API / X API free 吗？官方准入受限。XFlux Free：每月 1,000 次 + 1 个 monitor，无需信用卡——几分钟开用。",
     datePublished: "2026-09-28",
     keywords: [
       "twitter api free tier",
       "x api free 2026",
       "free twitter api alternative",
       "twitter api free plan",
+      "is twitter api free",
       "xflux free tier",
     ],
     sections: [
       {
         heading: "「免费 Twitter API」很容易误导",
         paragraphs: [
-          "开发者仍在搜 free Twitter API。X 改价后，正经读量多半要付费并过审。以前靠爬虫或已死免费档的项目需要清晰的 freemium，否则会卡住。",
+          "开发者仍在搜 free Twitter API / X API free。X 改价后，正经读量多半要付费并过审。以前靠爬虫或已死免费档的项目需要清晰的 freemium，否则会卡住。",
           "评估免费档问三件事：是到期试用还是每月额度？是否必须写操作？只要偶发读取，还是要推送告警？",
+          "想直接上手：去 /free-x-api 拿免费 X API key（1,000 次，免卡），或看 /blog/free-x-api-1000-calls 的 curl 教程。",
         ],
       },
       {
@@ -181,6 +183,8 @@ print(len(r.json()["data"]))`,
       },
     ],
     relatedLinks: [
+      { href: "/free-x-api", label: "Free X API（1,000 次，免卡）" },
+      { href: "/blog/free-x-api-1000-calls", label: "免费 X API key 教程" },
       { href: "/monitor-twitter-account", label: "免费监控 Twitter 账号" },
       { href: "/connect-slack-to-twitter", label: "把 Twitter 提醒接到 Slack" },
       { href: "/twitter-webhook", label: "Twitter Webhook 总览" },
@@ -193,6 +197,11 @@ print(len(r.json()["data"]))`,
       {
         question: "需要官方开发者审批吗？",
         answer: "用 XFlux 自助即可。/register 创建密钥后直接调用。",
+      },
+      {
+        question: "2026 年 Twitter API 还免费吗？",
+        answer:
+          "官方免费/基础档很有限，往往不够正经应用。XFlux Free 是独立 freemium 读 API：每月 1,000 次 + 1 个 monitor，免卡——见 /free-x-api。",
       },
       {
         question: "Free 额度用尽会怎样？",
