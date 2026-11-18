@@ -138,10 +138,17 @@ export async function pollMonitorTask(taskId: string): Promise<PollMonitorResult
         });
     }
 
+    // Never move the cursor backwards — a bad/partial timeline parse used to
+    // regress lastTweetId and then re-surface older NoteTweet card ids as "new".
+    const nextLastTweetId =
+      task.lastTweetId && tweetIdCompare(newestId, task.lastTweetId) < 0
+        ? task.lastTweetId
+        : newestId;
+
     await prisma.monitorTask.update({
       where: { id: taskId },
       data: {
-        lastTweetId: newestId,
+        lastTweetId: nextLastTweetId,
         status: MonitorStatus.ACTIVE,
         lastError: null,
         lastCheckAt: new Date(),
