@@ -142,9 +142,9 @@ print(len(r.json()["data"]))`,
   },
   {
     slug: "twitter-api-free-tier",
-    title: "Twitter API Free Tier 2026: Official Reality vs 1,000 Free Calls",
+    title: "X API Free 2026? 1,000 Free Calls — No Official Portal",
     description:
-      "Is there a free Twitter API / X API free tier in 2026? Official access is gated. XFlux Free: 1,000 calls/month + 1 monitor, no card — start in minutes.",
+      "Looking for X API free / Twitter API free tier in 2026? Official access is gated. XFlux: free X API key, 1,000 calls/mo + 1 monitor, no card — then Starter trial when you need volume.",
     datePublished: "2026-09-28",
     keywords: [
       "twitter api free tier",

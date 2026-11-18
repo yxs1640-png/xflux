@@ -134,9 +134,9 @@ print(len(r.json()["data"]))`,
   },
   {
     slug: "twitter-api-free-tier",
-    title: "Twitter API 免费档 2026：官方现实 vs 每月 1,000 次免费调用",
+    title: "X API Free 2026？每月 1,000 次免费调用（非官方门户）",
     description:
-      "2026 还有 free Twitter API / X API free 吗？官方准入受限。XFlux Free：每月 1,000 次 + 1 个 monitor，无需信用卡——几分钟开用。",
+      "在找 X API free / Twitter API free tier？官方准入受限。XFlux：免费 key、每月 1,000 次 + 1 monitor、免卡；要量或 webhook 再开 Starter 试用。",
     datePublished: "2026-09-28",
     keywords: [
       "twitter api free tier",

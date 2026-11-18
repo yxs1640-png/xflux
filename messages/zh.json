@@ -603,8 +603,8 @@
   },
   "useCaseCrypto": {
     "badge": "加密与 Memecoin 告警",
-    "title": "Twitter 加密信号告警，无需自建爬虫",
-    "subtitle": "按计划监控公开加密账号，按代币关键词过滤。<strong>免费：</strong>1 个监控与 Dashboard 命中 —— 需要时再开 live webhook。",
+    "title": "免费 Solana KOL Twitter 监控 — 搜索 + 告警",
+    "subtitle": "用免费搜索（1,000 次）发现 KOL，再盯热门账号。<strong>免费：</strong>1 个监控 + Dashboard。Live Discord/Slack webhook 走 <strong>Starter 试用</strong>（$19/月）。",
     "ctaStart": "免费开始 —— 添加监控",
     "ctaKeywords": "关键词模板",
     "ctaSmartMoney": "Smart Money",
