@@ -41,6 +41,8 @@ const PUBLIC_ROUTES: Array<{
   { path: "/compare/x-api", changeFrequency: "monthly", priority: 0.87 },
   { path: "/compare/sorsa", changeFrequency: "monthly", priority: 0.86 },
   { path: "/compare/socialdata", changeFrequency: "monthly", priority: 0.86 },
+  { path: "/compare/social-mcp", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/compare/twitterapis", changeFrequency: "weekly", priority: 0.88 },
   { path: "/signals", changeFrequency: "hourly", priority: 0.87 },
   ...SIGNAL_TOPICS.map((t) => ({
     path: `/signals/${t.slug}`,

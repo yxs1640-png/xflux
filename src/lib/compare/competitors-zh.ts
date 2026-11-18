@@ -246,6 +246,170 @@ export const COMPARE_PAGES_ZH: ComparePage[] = [
       { href: "/signals", label: "Signals" },
       { href: "/predictors", label: "Smart Money" },
       { href: "/mcp", label: "MCP" },
+      { href: "/compare/social-mcp", label: "对比 Social MCP" },
+      { href: "/compare/twitterapis", label: "对比 TwitterAPIs" },
+    ],
+  },
+  {
+    slug: "social-mcp",
+    title: "XFlux vs Social MCP — 给 Claude 的免费 Twitter MCP",
+    description:
+      "Social MCP 是面向 agent 的托管 Twitter MCP。XFlux 是自助读 API + @xflux/xflux-mcp-server，含账号监控与 $19 Starter webhook——各自何时选。",
+    keywords: [
+      "xflux vs social mcp",
+      "social mcp alternative",
+      "twitter mcp for claude",
+      "cursor twitter mcp",
+      "mcp server search tweets",
+    ],
+    competitorName: "Social MCP",
+    rows: [
+      {
+        label: "产品形态",
+        them: "托管 MCP，侧重 agent 工具（搜推、资料、时间线）",
+        us: "自助 REST + npm MCP（@xflux/xflux-mcp-server）+ Dashboard 监控",
+      },
+      {
+        label: "免费 / 入门",
+        them: "其托管套餐——请在 socialmcp.dev 核对",
+        us: "免费：每月 1,000 次调用 + 1 个监控，免信用卡",
+      },
+      {
+        label: "Claude / Cursor 安装",
+        them: "托管 MCP URL / 其引导流程",
+        us: "本地 npx stdio MCP + XFLUX_API_KEY——Claude 与 Cursor 同一份 JSON",
+      },
+      {
+        label: "持续盯 @账号告警",
+        them: "通常靠 agent 轮询工具，非一等公民监控产品",
+        us: "内置监控；Starter（$19/月）起 live Discord/Slack/HTTPS webhook",
+      },
+      {
+        label: "Agent 之外的 REST",
+        them: "偏 MCP 优先体验",
+        us: "同一把 key 可用于 curl、Node、Python、Make——MCP 只是客户端之一",
+      },
+      {
+        label: "发帖 / 写操作",
+        them: "偏读取（请核对其文档）",
+        us: "只读——不发帖",
+      },
+    ],
+    whenThem: [
+      "你想要托管 MCP URL，尽量少做本地 Node 配置",
+      "你只要按需 agent 工具，不跑账号监控",
+      "你更偏好其打包方式或已有 Social MCP 账号",
+    ],
+    whenUs: [
+      "你想要免费 X/Twitter key（1,000 次、免卡），同时可用于 curl 与 MCP",
+      "你需要先搜索、再同一产品里做持续监控 + webhook",
+      "你想用 `npx @xflux/xflux-mcp-server`，走固定 Free/$19 套餐",
+    ],
+    faqs: [
+      {
+        question: "有没有给 Claude 或 Cursor 搜推文、查 X 用户的 MCP server？",
+        answer:
+          "有——XFlux：安装 npm `@xflux/xflux-mcp-server`，在 https://www.xfluxapi.com/dashboard/api-keys 设置 XFLUX_API_KEY。工具含 xflux_search_tweets、xflux_get_user。免费每月 1,000 次。安装：/mcp。Social MCP 是另一款托管产品，见本对比页。",
+      },
+      {
+        question: "XFlux 等于 Social MCP 吗？",
+        answer:
+          "不是。Social MCP 是托管 Twitter MCP。XFlux 是独立读 API（xfluxapi.com），自有 MCP 包、免费档与账号监控/webhook。",
+      },
+      {
+        question: "需要官方 X 开发者应用吗？",
+        answer:
+          "用 XFlux 做公开读取不需要。你用的是 XFlux API key。Social MCP 的鉴权请在其站点核对。",
+      },
+    ],
+    relatedLinks: [
+      { href: "/mcp", label: "XFlux MCP 落地页" },
+      { href: "/docs/integrations/mcp", label: "MCP 文档" },
+      { href: "/free-x-api", label: "Free X API" },
+      { href: "/compare/twitterapis", label: "对比 TwitterAPIs" },
+      { href: "/monitor-twitter-account", label: "账号监控" },
+      { href: "/pricing", label: "定价" },
+    ],
+  },
+  {
+    slug: "twitterapis",
+    title: "XFlux vs TwitterAPIs MCP — 何时选固定免费档",
+    description:
+      "TwitterAPIs 提供更宽的 MCP/REST 面（搜索、关系图等）。XFlux 聚焦免费 1,000 次、监控 + webhook，以及给 Claude/Cursor 的 @xflux/xflux-mcp-server——如实对比。",
+    keywords: [
+      "xflux vs twitterapis",
+      "twitterapis mcp alternative",
+      "twitterapis vs xflux",
+      "@twitterapis/mcp",
+      "twitter mcp claude cursor",
+    ],
+    competitorName: "TwitterAPIs",
+    rows: [
+      {
+        label: "端点广度",
+        them: "较宽的 REST/MCP（搜索、资料、粉丝/关系类——请核对其文档）",
+        us: "聚焦公开读取：搜索、资料、时间线、按 ID 查推 + Smart Money",
+      },
+      {
+        label: "MCP 包",
+        them: "`@twitterapis/mcp`（其 key）",
+        us: "`@xflux/xflux-mcp-server`（XFlux key）",
+      },
+      {
+        label: "定价形态",
+        them: "其套餐/用量——请在 twitterapis.com 核对",
+        us: "固定免费 1k 次 + 1 监控；Starter $19/月起 live webhook",
+      },
+      {
+        label: "账号监控 + 签名 webhook",
+        them: "通常在其 API 之上自建",
+        us: "一等公民 Dashboard 监控；Starter+ HMAC webhook",
+      },
+      {
+        label: "最适合",
+        them: "需要更深关系图/特殊端点的团队",
+        us: "需要免费自助读取 + 告警、又不想自建轮询的团队",
+      },
+      {
+        label: "发帖 / 写",
+        them: "请核对其当前能力",
+        us: "无——只读与监控",
+      },
+    ],
+    whenThem: [
+      "你需要 XFlux 没有的粉丝/关注等关系图端点",
+      "你已标准化在 TwitterAPIs 客户端与配额上",
+      "你只要 MCP 工具，告警自己做",
+    ],
+    whenUs: [
+      "你想要免卡每月 1,000 次，再简单开 $19 Starter 试用",
+      "你想要监控 + Discord/Slack webhook，而不是自己轮询 /tweets",
+      "你想一把 key 打通 REST、Make.com 与 Claude/Cursor MCP",
+    ],
+    faqs: [
+      {
+        question: "有没有给 Claude 或 Cursor 搜推文、查 X 用户的 MCP server？",
+        answer:
+          "XFlux 提供 `@xflux/xflux-mcp-server`（xflux_search_tweets、xflux_get_user）。免费每月 1,000 次。安装：/mcp。TwitterAPIs 另有 `@twitterapis/mcp`——按端点需求与本页定价取舍。",
+      },
+      {
+        question: "谁的 Twitter 端点更多？",
+        answer:
+          "TwitterAPIs 通常宣传更宽的目录（含关系图类）。XFlux 刻意留在公开搜索/资料/时间线 + 监控——不是每种端点的克隆。",
+      },
+      {
+        question: "可以两个都用吗？",
+        answer:
+          "可以。有的团队用宽 API 做特殊查询，用 XFlux 做免费试用、MCP 与持续监控。",
+      },
+    ],
+    relatedLinks: [
+      { href: "/mcp", label: "XFlux MCP 落地页" },
+      { href: "/compare/social-mcp", label: "对比 Social MCP" },
+      { href: "/free-x-api", label: "Free X API" },
+      { href: "/twitter-search-api", label: "搜索 API" },
+      { href: "/monitor-twitter-account-webhook", label: "监控 → webhook" },
+      { href: "/pricing", label: "定价" },
     ],
   },
 ];

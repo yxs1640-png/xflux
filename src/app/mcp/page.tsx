@@ -48,6 +48,7 @@ export default async function McpMarketingPage() {
     { question: t("faq3Q"), answer: t("faq3A") },
     { question: t("faq4Q"), answer: t("faq4A") },
     { question: t("faq5Q"), answer: t("faq5A") },
+    { question: t("faq6Q"), answer: t("faq6A") },
   ];
 
   const cards = [
@@ -106,12 +107,37 @@ export default async function McpMarketingPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 mb-12 text-sm text-amber-100/90 leading-relaxed">
+          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 mb-6 text-sm text-amber-100/90 leading-relaxed">
             <strong className="text-amber-200">{t("disambiguationTitle")}</strong>{" "}
             {t("disambiguationBefore")}{" "}
             <strong className="text-white">{t("disambiguationStrong")}</strong>{" "}
             {t("disambiguationAfter")}
           </div>
+
+          <section className="mb-12 rounded-xl border border-violet-500/25 bg-violet-500/5 p-5">
+            <h2 className="text-lg font-semibold text-white mb-2">{t("compareTitle")}</h2>
+            <p className="text-sm text-zinc-400 leading-relaxed mb-4">{t("compareBlurb")}</p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/compare/social-mcp"
+                className="rounded-lg border border-violet-500/40 bg-zinc-950/50 px-3 py-2 text-sm text-violet-200 hover:border-violet-400"
+              >
+                {t("compareSocial")}
+              </Link>
+              <Link
+                href="/compare/twitterapis"
+                className="rounded-lg border border-violet-500/40 bg-zinc-950/50 px-3 py-2 text-sm text-violet-200 hover:border-violet-400"
+              >
+                {t("compareTwitterApis")}
+              </Link>
+              <Link
+                href="/compare"
+                className="rounded-lg border border-zinc-700 bg-zinc-950/50 px-3 py-2 text-sm text-zinc-300 hover:border-zinc-500"
+              >
+                {t("compareHub")}
+              </Link>
+            </div>
+          </section>
 
           <section className="mb-16">
             <h2 className="text-2xl font-bold text-white mb-6">{t("stepsTitle")}</h2>

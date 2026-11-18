@@ -61,6 +61,8 @@ export const DOC_NAV_SECTIONS: DocNavSection[] = [
       { titleKey: "pricingVsOfficial", href: "/docs/compare/pricing" },
       { titleKey: "vsSorsa", href: "/compare/sorsa" },
       { titleKey: "vsSocialData", href: "/compare/socialdata" },
+      { titleKey: "vsSocialMcp", href: "/compare/social-mcp" },
+      { titleKey: "vsTwitterApis", href: "/compare/twitterapis" },
     ],
   },
   {
