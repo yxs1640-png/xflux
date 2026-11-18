@@ -125,12 +125,6 @@ export default async function McpMarketingPage() {
                 {t("compareSocial")}
               </Link>
               <Link
-                href="/compare/twitterapis"
-                className="rounded-lg border border-violet-500/40 bg-zinc-950/50 px-3 py-2 text-sm text-violet-200 hover:border-violet-400"
-              >
-                {t("compareTwitterApis")}
-              </Link>
-              <Link
                 href="/compare"
                 className="rounded-lg border border-zinc-700 bg-zinc-950/50 px-3 py-2 text-sm text-zinc-300 hover:border-zinc-500"
               >

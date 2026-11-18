@@ -99,7 +99,6 @@ export const COMPARE_PAGES: ComparePage[] = [
       { href: "/twitter-webhook", label: "Twitter webhooks" },
       { href: "/mcp", label: "MCP overview" },
       { href: "/compare/social-mcp", label: "vs Social MCP" },
-      { href: "/compare/twitterapis", label: "vs TwitterAPIs" },
       { href: "/blog/x-api-cost-2026", label: "X API cost 2026" },
     ],
   },
@@ -178,7 +177,6 @@ export const COMPARE_PAGES: ComparePage[] = [
       { href: "/pricing", label: "XFlux pricing" },
       { href: "/compare/x-api", label: "vs Official X API" },
       { href: "/compare/social-mcp", label: "vs Social MCP" },
-      { href: "/compare/twitterapis", label: "vs TwitterAPIs" },
       { href: "/twitter-webhook", label: "Webhooks" },
       { href: "/mcp", label: "MCP" },
       { href: "/blog/twitter-api-alternative", label: "API alternatives guide" },
@@ -262,7 +260,6 @@ export const COMPARE_PAGES: ComparePage[] = [
       { href: "/predictors", label: "Smart Money" },
       { href: "/mcp", label: "MCP" },
       { href: "/compare/social-mcp", label: "vs Social MCP" },
-      { href: "/compare/twitterapis", label: "vs TwitterAPIs" },
     ],
   },
   {
@@ -343,91 +340,7 @@ export const COMPARE_PAGES: ComparePage[] = [
       { href: "/mcp", label: "XFlux MCP landing" },
       { href: "/docs/integrations/mcp", label: "MCP docs" },
       { href: "/free-x-api", label: "Free X API" },
-      { href: "/compare/twitterapis", label: "vs TwitterAPIs" },
       { href: "/monitor-twitter-account", label: "Account monitors" },
-      { href: "/pricing", label: "Pricing" },
-    ],
-  },
-  {
-    slug: "twitterapis",
-    title: "XFlux vs TwitterAPIs MCP — When Flat Free Wins",
-    description:
-      "TwitterAPIs ships a broad MCP/REST surface (search, graph, more). XFlux focuses on Free 1,000 calls, monitors + webhooks, and @xflux/xflux-mcp-server for Claude/Cursor — honest trade-offs.",
-    keywords: [
-      "xflux vs twitterapis",
-      "twitterapis mcp alternative",
-      "twitterapis vs xflux",
-      "@twitterapis/mcp",
-      "twitter mcp claude cursor",
-      "cheap twitter api mcp",
-    ],
-    competitorName: "TwitterAPIs",
-    rows: [
-      {
-        label: "Endpoint breadth",
-        them: "Wide REST/MCP surface (search, profiles, followers/graph-style tools — verify docs)",
-        us: "Focused public reads: search, profile, timeline, tweet-by-id + Smart Money",
-      },
-      {
-        label: "MCP package",
-        them: "`@twitterapis/mcp` (their key)",
-        us: "`@xflux/xflux-mcp-server` (XFlux key)",
-      },
-      {
-        label: "Pricing shape",
-        them: "Their plans / usage — verify on twitterapis.com",
-        us: "Flat Free 1k calls + 1 monitor; Starter $19/mo for live webhooks",
-      },
-      {
-        label: "Account monitors + signed webhooks",
-        them: "Usually DIY on top of their API",
-        us: "First-class Dashboard monitors; HMAC webhooks on Starter+",
-      },
-      {
-        label: "Best fit",
-        them: "Teams that need deeper graph / specialty endpoints",
-        us: "Teams that need free self-serve reads + alerts without building a poller",
-      },
-      {
-        label: "Write / post",
-        them: "Check their current capabilities",
-        us: "No — read & monitor only",
-      },
-    ],
-    whenThem: [
-      "You need follower/following or other graph endpoints XFlux does not offer",
-      "You already standardized on TwitterAPIs clients and quotas",
-      "You only need MCP tools and will own alerting yourself",
-    ],
-    whenUs: [
-      "You want Free 1,000 calls/mo with no card, then a simple $19 Starter trial",
-      "You want monitors + Discord/Slack webhooks without polling /tweets yourself",
-      "You want one key for REST, Make.com, and Claude/Cursor MCP",
-    ],
-    faqs: [
-      {
-        question:
-          "MCP server to let Claude or Cursor search tweets and look up X users?",
-        answer:
-          "XFlux provides `@xflux/xflux-mcp-server` with xflux_search_tweets and xflux_get_user. Free tier: 1,000 calls/month. Install guide: /mcp. TwitterAPIs has its own `@twitterapis/mcp` — pick based on endpoint needs and pricing on this page.",
-      },
-      {
-        question: "Who has more Twitter endpoints?",
-        answer:
-          "TwitterAPIs typically advertises a broader catalog (including graph-style tools). XFlux deliberately stays on public search/profile/timeline plus monitors — not a clone of every endpoint.",
-      },
-      {
-        question: "Can I use both?",
-        answer:
-          "Yes. Some teams use a broad API for specialty lookups and XFlux for Free-tier experiments, MCP, and always-on monitors.",
-      },
-    ],
-    relatedLinks: [
-      { href: "/mcp", label: "XFlux MCP landing" },
-      { href: "/compare/social-mcp", label: "vs Social MCP" },
-      { href: "/free-x-api", label: "Free X API" },
-      { href: "/twitter-search-api", label: "Search API" },
-      { href: "/monitor-twitter-account-webhook", label: "Monitor → webhook" },
       { href: "/pricing", label: "Pricing" },
     ],
   },
