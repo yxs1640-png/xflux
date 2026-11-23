@@ -700,9 +700,9 @@ app.post(
     slug: "monitor-twitter-account-webhook",
     path: "/monitor-twitter-account-webhook",
     primaryKeyword: "monitor twitter account webhook",
-    title: "Twitter Account Webhook Free Test — Live on Starter",
+    title: "Monitor Twitter Account Webhook — Push New Tweets",
     description:
-      "Monitor a Twitter account → webhook: Free 1 @handle, keyword filters, Dashboard hits, Discord/Slack/HTTPS Test ping. Live POSTs on Starter trial ($19/mo). No enterprise AAA.",
+      "Monitor a Twitter account and fire a webhook: Free 1 @handle, keyword filters, Dashboard hits, and Test ping to Discord/Slack/HTTPS. Live POSTs when you upgrade. No enterprise AAA.",
     keywords: [
       "monitor twitter account webhook",
       "twitter account monitor webhook",
@@ -1039,9 +1039,9 @@ def xflux_webhook():
     slug: "twitter-search-api",
     path: "/twitter-search-api",
     primaryKeyword: "twitter search api",
-    title: "Free Twitter Search API — 1,000 Calls, from: Operators",
+    title: "Twitter Search API (Free) — Operators & Quotas",
     description:
-      "Twitter search API without enterprise approval: from:/lang: operators, 1,000 free calls/mo (no card). Use for KOL/meme discovery; promote hot handles to monitors + Starter webhooks.",
+      "How to use a Twitter search API without enterprise approval: from:/since:/lang: operators, monthly quotas, and when to promote results to account monitors.",
     keywords: [
       "twitter search api",
       "how to use twitter search api",
@@ -1050,11 +1050,11 @@ def xflux_webhook():
       "twitter search operators",
     ],
     badge: "Search API",
-    h1: "Free Twitter Search API for public posts",
+    h1: "Twitter Search API for public posts (self-serve)",
     verdict:
-      "GET /api/v1/search with from:/lang: operators. Free: 1,000 calls/mo, no card. Always-on alerts → monitors + Starter webhooks.",
+      "XFlux GET /api/v1/search with from:/lang: operators. Free: 1,000 calls/mo. Always-on alerts → monitors.",
     subtitle:
-      "Need a Twitter search API for KOL/meme discovery or agents? XFlux /api/v1/search accepts advanced operators — 1,000 free calls/month. Pair search for discovery with monitors + webhooks when a handle must stay hot.",
+      "Need a Twitter search API for research or agents? XFlux /api/v1/search accepts advanced operators. Pair search for discovery with monitors + webhooks for always-on alerts.",
     registerSrc: "seo_search_api",
     facts: [
       {
@@ -1144,9 +1144,9 @@ def xflux_webhook():
     slug: "monitor-twitter-account",
     path: "/monitor-twitter-account",
     primaryKeyword: "monitor twitter account",
-    title: "Monitor Twitter Account Free — Stop DIY Polling",
+    title: "Monitor Twitter Account Free — Watch @Handles",
     description:
-      "Watch any public @handle free (status bots, KOLs, brands): 1 monitor + Dashboard hits. Skip /tweets polling loops. Test webhooks free; live push on Starter trial ($19/mo).",
+      "Monitor Twitter account free: 1 public @handle, optional keywords, and Dashboard hit history. Test Discord, Slack, or HTTPS webhooks on Free; live push when you upgrade. No DIY poller.",
     keywords: [
       "monitor twitter",
       "monitor twitter account",
@@ -1157,11 +1157,11 @@ def xflux_webhook():
       "twitter monitor crypto",
     ],
     badge: "Account monitor",
-    h1: "Monitor a Twitter account — free, no DIY poller",
+    h1: "Monitor a Twitter account without building a poller",
     verdict:
-      "Watch 1 public @handle free (status bots, KOLs, brands). Live Discord/Slack/HTTPS webhooks on Starter trial ($19/mo).",
+      "Watch 1 public @handle free: keyword filters, Dashboard history. Live Discord/Slack/HTTPS webhooks from Starter ($19/mo).",
     subtitle:
-      "Stop looping GET /users/:username/tweets. Add a public @handle, optional keywords, and see new posts in the Dashboard. Free: 1 monitor + Test webhook. Live push on Starter — /monitor-twitter-account-webhook.",
+      "Add a public @handle, optional keywords, and see new posts in the Dashboard. Free includes 1 monitor. Webhooks for Discord/Slack/HTTPS when you upgrade — details at /monitor-twitter-account-webhook.",
     registerSrc: "seo_monitor_account",
     facts: [
       {
