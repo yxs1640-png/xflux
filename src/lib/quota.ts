@@ -150,16 +150,25 @@ export async function logApiCall(
   responseTime: number,
   client?: string | null
 ) {
-  await prisma.apiLog.create({
-    data: {
-      userId,
-      endpoint,
-      method,
-      statusCode,
-      responseTime,
-      client: client?.slice(0, 64) || null,
-    },
-  });
+  // Cut egress: successful /search is the bulk of ApiLog volume. Errors still logged.
+  if (statusCode < 400 && endpoint.includes("/search")) {
+    return;
+  }
+
+  try {
+    await prisma.apiLog.create({
+      data: {
+        userId,
+        endpoint,
+        method,
+        statusCode,
+        responseTime,
+        client: client?.slice(0, 64) || null,
+      },
+    });
+  } catch {
+    // Never fail the API response because logging/egress failed.
+  }
 }
 
 /** Normalize X-XFlux-Client / User-Agent into a short client tag for ApiLog. */

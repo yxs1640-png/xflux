@@ -27,7 +27,8 @@ export async function withApiAuth(
   const response = await handler(auth.userId);
   const client = resolveApiClient(request);
 
-  await logApiCall(
+  // Fire-and-forget: do not block the response on ApiLog writes.
+  void logApiCall(
     auth.userId,
     endpoint,
     request.method,

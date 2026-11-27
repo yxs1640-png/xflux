@@ -4,7 +4,8 @@ import { prisma } from "./db";
 
 /** Max authenticated API requests per rolling calendar minute (fixed window). */
 export const PLAN_RATE_LIMITS_PER_MINUTE: Record<PlanTier, number> = {
-  FREE: 10,
+  /** Tightened after search-farm egress burn (was 10). */
+  FREE: 3,
   BASIC: 30,
   GROWTH: 60,
   PRO: 120,

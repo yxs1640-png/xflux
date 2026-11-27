@@ -1,4 +1,5 @@
 import { PlanTier } from "@prisma/client";
+import { isBannedUserDetail, isBlockedAbuseEmail } from "./abuse-guard";
 import { prisma } from "./db";
 import { hashApiKey } from "./api-key-crypto";
 
@@ -15,15 +16,20 @@ export async function validateApiKey(
 
   if (!apiKey) return null;
 
-  await prisma.apiKey.update({
-    where: { id: apiKey.id },
-    data: { lastUsedAt: new Date() },
-  });
+  const { user } = apiKey;
+  if (
+    user.quotaLimit <= 0 ||
+    isBannedUserDetail(user.signupSourceDetail) ||
+    isBlockedAbuseEmail(user.email)
+  ) {
+    return null;
+  }
 
+  // Skip lastUsedAt write — saves egress under abuse load.
   return {
     userId: apiKey.userId,
     apiKeyId: apiKey.id,
-    planTier: apiKey.user.planTier,
+    planTier: user.planTier,
   };
 }
 

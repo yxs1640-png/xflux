@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import {
+  clientIp,
+  consumeRegisterIpLimit,
+  isBlockedAbuseEmail,
+} from "@/lib/abuse-guard";
 import { prisma } from "@/lib/db";
 import { generateApiKey, hashPassword } from "@/lib/crypto";
 import { normalizeUserSourceFields, userSourceSchema } from "@/lib/user-source-schema";
@@ -18,11 +23,28 @@ const schema = z
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = clientIp(request);
+    const ipLimit = consumeRegisterIpLimit(ip, 5, 60 * 60 * 1000);
+    if (!ipLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many registration attempts. Try again later." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const data = schema.parse(body);
+    const email = data.email.toLowerCase();
+
+    if (isBlockedAbuseEmail(email)) {
+      return NextResponse.json(
+        { error: "Registration not allowed for this email" },
+        { status: 403 }
+      );
+    }
 
     const existing = await prisma.user.findUnique({
-      where: { email: data.email.toLowerCase() },
+      where: { email },
     });
 
     if (existing) {
