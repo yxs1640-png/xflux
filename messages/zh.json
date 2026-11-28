@@ -604,7 +604,7 @@
   },
   "useCaseCrypto": {
     "badge": "加密与 Memecoin 告警",
-    "title": "Twitter 加密信号告警，无需自建爬虫",
+    "title": "免费加密 Twitter 监控 —— KOL 告警无需爬虫",
     "subtitle": "按计划监控公开加密账号，按代币关键词过滤。<strong>免费：</strong>1 个监控与 Dashboard 命中 —— 需要时再开 live webhook。",
     "ctaStart": "免费开始 —— 添加监控",
     "ctaKeywords": "关键词模板",

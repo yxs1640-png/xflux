@@ -11,9 +11,9 @@ import { getLandingMonitorPrefill, monitorCtaHref } from "@/lib/signals/monitor-
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Free Twitter Crypto Monitor — KOL Alerts from X",
+  title: "Free Crypto Twitter Monitor — KOL Alerts + Search",
   description:
-    "Watch crypto and memecoin KOLs on X for free: 1 monitor, keyword filters, Dashboard hits. Upgrade later for live webhooks — no $5,000 stream.",
+    "Free crypto Twitter monitor: watch Solana/memecoin KOLs, keyword filters, Dashboard hits. Search + alerts in one place — live webhooks when you upgrade, no $5,000 stream.",
   path: "/use-cases/crypto-alerts",
   keywords: [
     "memecoin twitter alerts",

@@ -604,7 +604,7 @@
   },
   "useCaseCrypto": {
     "badge": "Crypto & memecoin alerts",
-    "title": "Twitter Crypto Signals Without Building a Scraper",
+    "title": "Free Crypto Twitter Monitor — KOLs Without a Scraper",
     "subtitle": "Watch public crypto accounts on a schedule. Filter by token keywords. <strong>Free:</strong> 1 monitor and Dashboard hits — live webhooks when you upgrade.",
     "ctaStart": "Start free — add a monitor",
     "ctaKeywords": "Keyword templates",

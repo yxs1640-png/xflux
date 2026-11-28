@@ -40,9 +40,9 @@ export const LONG_TAIL_LANDINGS: LongTailLanding[] = [
     slug: "twitter-account-activity-api",
     path: "/twitter-account-activity-api",
     primaryKeyword: "twitter account activity api",
-    title: "Twitter Account Activity API Alternative — Free Monitor",
+    title: "Free Twitter Account Activity API Alt — 1 Monitor, No AAA",
     description:
-      "Twitter Account Activity API alternative: Free 1 public @handle monitor, keyword filters, and Dashboard hits. Test Discord/Slack/HTTPS webhooks free; live push when you upgrade. No enterprise AAA.",
+      "Skip enterprise Twitter Account Activity API: Free 1 public @handle monitor, keyword filters, Dashboard hits. Test Discord/Slack/HTTPS webhooks free; live push when you upgrade.",
     keywords: [
       "twitter account activity api",
       "account activity api twitter",
@@ -260,9 +260,9 @@ export const LONG_TAIL_LANDINGS: LongTailLanding[] = [
     slug: "twitter-activity-api",
     path: "/twitter-activity-api",
     primaryKeyword: "twitter activity api",
-    title: "Twitter Activity API — What It Means & a Practical Path",
+    title: "Twitter Activity API Free Path — Monitor Without AAA",
     description:
-      "Twitter Activity API usually means Account Activity (AAA). Start free: monitor public accounts and read hits in the Dashboard — no enterprise contract.",
+      "Twitter Activity API usually means Account Activity (AAA). Free path: 1 public @handle monitor + Dashboard hits — no enterprise contract. Live webhooks when you upgrade.",
     keywords: [
       "twitter activity api",
       "x activity api",
@@ -426,9 +426,9 @@ export const LONG_TAIL_LANDINGS: LongTailLanding[] = [
     slug: "twitter-slack-alerts",
     path: "/twitter-slack-alerts",
     primaryKeyword: "twitter slack integration",
-    title: "Slack Twitter Integration — Tweets → Slack Channel",
+    title: "Free Slack Twitter Integration — Tweets → Channel",
     description:
-      "Slack Twitter integration without enterprise X APIs: Free 1 @handle monitor + Slack Incoming Webhook Test. Dashboard history included; live channel alerts when you upgrade. No Slack bot app required.",
+      "Free Slack Twitter integration: 1 @handle monitor + Slack Incoming Webhook Test. Dashboard history on Free; live channel alerts when you upgrade. No enterprise X API or Slack bot app.",
     keywords: [
       "connect slack to twitter",
       "twitter slack integration",
@@ -700,9 +700,9 @@ app.post(
     slug: "monitor-twitter-account-webhook",
     path: "/monitor-twitter-account-webhook",
     primaryKeyword: "monitor twitter account webhook",
-    title: "Monitor Twitter Account Webhook — Push New Tweets",
+    title: "Twitter Account Webhook Free Test — Live on Starter",
     description:
-      "Monitor a Twitter account and fire a webhook: Free 1 @handle, keyword filters, Dashboard hits, and Test ping to Discord/Slack/HTTPS. Live POSTs when you upgrade. No enterprise AAA.",
+      "Monitor a Twitter account and fire a webhook: Free 1 @handle, keyword filters, Dashboard hits, and Test ping to Discord/Slack/HTTPS. Live POSTs on Starter — no enterprise AAA.",
     keywords: [
       "monitor twitter account webhook",
       "twitter account monitor webhook",
@@ -798,9 +798,9 @@ app.post(
     slug: "twitter-crypto-signals",
     path: "/twitter-crypto-signals",
     primaryKeyword: "twitter crypto trading signals",
-    title: "Twitter Crypto Trading Signals — Monitors & Alerts",
+    title: "Free Twitter Crypto Monitor — KOL Alerts & Search",
     description:
-      "Twitter crypto trading signals without spreadsheet stalking: monitor KOLs and project accounts free, push Discord/Slack webhooks when you need live alerts.",
+      "Free Twitter crypto monitor: watch KOLs and project accounts, filter token keywords, Dashboard hits. Live Discord/Slack webhooks when you upgrade — no spreadsheet stalking.",
     keywords: [
       "twitter crypto trading signals",
       "free crypto signals twitter",
@@ -1039,9 +1039,9 @@ def xflux_webhook():
     slug: "twitter-search-api",
     path: "/twitter-search-api",
     primaryKeyword: "twitter search api",
-    title: "Twitter Search API (Free) — Operators & Quotas",
+    title: "Free Twitter Search API — 1,000 Calls, from: Operators",
     description:
-      "How to use a Twitter search API without enterprise approval: from:/since:/lang: operators, monthly quotas, and when to promote results to account monitors.",
+      "Free Twitter search API without enterprise approval: from:/since:/lang: operators, 1,000 calls/month, no card. Promote keepers to account monitors when you need ongoing alerts.",
     keywords: [
       "twitter search api",
       "how to use twitter search api",
@@ -1144,9 +1144,9 @@ def xflux_webhook():
     slug: "monitor-twitter-account",
     path: "/monitor-twitter-account",
     primaryKeyword: "monitor twitter account",
-    title: "Monitor Twitter Account Free — Watch @Handles",
+    title: "Monitor Twitter Account Free — Stop DIY Polling",
     description:
-      "Monitor Twitter account free: 1 public @handle, optional keywords, and Dashboard hit history. Test Discord, Slack, or HTTPS webhooks on Free; live push when you upgrade. No DIY poller.",
+      "Monitor Twitter account free: 1 public @handle, optional keywords, Dashboard hit history. Test Discord/Slack/HTTPS webhooks on Free; live push when you upgrade. Stop DIY /tweets polling.",
     keywords: [
       "monitor twitter",
       "monitor twitter account",
@@ -1247,9 +1247,9 @@ def xflux_webhook():
     slug: "connect-slack-to-twitter",
     path: "/connect-slack-to-twitter",
     primaryKeyword: "connect slack to twitter",
-    title: "Connect Slack to Twitter — Incoming Webhook Alerts",
+    title: "Connect Slack to Twitter Free — Incoming Webhook",
     description:
-      "Connect Slack to Twitter for new-tweet alerts: Free XFlux monitor (1 @handle) + Slack Incoming Webhook Test. No Account Activity API. Dashboard hits on Free; live delivery when you upgrade.",
+      "Connect Slack to Twitter free: 1 @handle monitor + Slack Incoming Webhook Test. No Account Activity API. Dashboard hits on Free; live channel delivery when you upgrade.",
     keywords: [
       "connect slack to twitter",
       "slack to twitter",
@@ -1576,9 +1576,9 @@ def xflux_webhook():
     slug: "twitter-timeline-api",
     path: "/twitter-timeline-api",
     primaryKeyword: "twitter timeline api",
-    title: "Twitter Timeline API — User Tweets by @handle",
+    title: "Free Twitter Timeline API — User Tweets by @handle",
     description:
-      "Twitter timeline API for a public @handle: GET /users/:username/tweets. Free XFlux key, 1,000 calls/month, no card. Same read in MCP as xflux_get_user_tweets.",
+      "Free Twitter timeline API for a public @handle: GET /users/:username/tweets. 1,000 calls/month, no card. Same read in MCP as xflux_get_user_tweets.",
     keywords: [
       "twitter timeline api",
       "x timeline api",
@@ -1844,9 +1844,9 @@ const ok = crypto.timingSafeEqual(
     slug: "webhooks-twitter-integration",
     path: "/webhooks-twitter-integration",
     primaryKeyword: "webhooks twitter integration",
-    title: "Webhooks Twitter Integration — @Account → HTTP POST",
+    title: "Free Webhooks Twitter Integration — @Account → POST",
     description:
-      "Webhooks Twitter integration: Free 1 @handle monitor + Test POST to Discord, Slack, or your URL. Dashboard history on Free; live signed monitor.hit when you upgrade. Not official AAA.",
+      "Free webhooks Twitter integration: 1 @handle monitor + Test POST to Discord, Slack, or your URL. Dashboard history on Free; live signed monitor.hit when you upgrade. Not official AAA.",
     keywords: [
       "webhooks twitter integration",
       "twitter webhook integration",
