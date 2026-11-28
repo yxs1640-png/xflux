@@ -29,6 +29,7 @@ const PUBLIC_ROUTES: Array<{
   { path: "/twitter-search-api", changeFrequency: "weekly", priority: 0.84 },
   { path: "/twitter-search-operators", changeFrequency: "weekly", priority: 0.85 },
   { path: "/free-x-api", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/free-twitter-api", changeFrequency: "weekly", priority: 0.88 },
   { path: "/twitter-timeline-api", changeFrequency: "weekly", priority: 0.86 },
   { path: "/twitter-user-lookup", changeFrequency: "weekly", priority: 0.86 },
   { path: "/verify-twitter-webhook", changeFrequency: "weekly", priority: 0.84 },

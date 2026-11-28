@@ -1468,21 +1468,18 @@ def xflux_webhook():
     keywords: [
       "free x api",
       "x api free",
-      "twitter api free",
-      "free twitter api",
       "x api key free",
       "free x api key",
       "x api free tier",
       "x free api",
-      "api twitter free",
-      "is twitter api free",
+      "is x api free",
     ],
     badge: "Free tier",
     h1: "Free X API key — 1,000 calls, no card",
     verdict:
       "XFlux Free: 1,000 API calls/month, 1 monitor, no card. Read-only public X/Twitter data.",
     subtitle:
-      "Built for free x api / x api free / free twitter api searches. Same key works for REST and MCP (`@xflux/xflux-mcp-server`). Live signed webhooks start on Starter ($19/mo). Walkthrough: /blog/free-x-api-1000-calls.",
+      "Built for free x api / x api free searches. Still searching “free twitter api”? Same Free tier — see /free-twitter-api. Same key for REST and MCP. Live webhooks on Starter ($19/mo).",
     registerSrc: "seo_free_x_api",
     facts: [
       {
@@ -1563,12 +1560,128 @@ def xflux_webhook():
       },
     ],
     related: [
+      { href: "/free-twitter-api", label: "Free Twitter API (same Free tier)" },
       { href: "/blog/free-x-api-1000-calls", label: "Free X API key walkthrough" },
       { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux" },
       { href: "/pricing", label: "Pricing" },
       { href: "/docs/compare/pricing", label: "vs official pricing" },
       { href: "/twitter-search-api", label: "Search API" },
       { href: "/monitor-twitter-account", label: "Monitor Twitter" },
+      { href: "/mcp", label: "MCP" },
+    ],
+  },
+  {
+    slug: "free-twitter-api",
+    path: "/free-twitter-api",
+    primaryKeyword: "free twitter api",
+    title: "Free Twitter API — 1,000 Calls/Month, No Credit Card",
+    description:
+      "Free Twitter API without a card: 1,000 calls/month + 1 account monitor. Profiles, search, timelines on public accounts. Same Free tier as Free X API — live Slack/Discord webhooks on Starter.",
+    keywords: [
+      "free twitter api",
+      "twitter free api",
+      "api free twitter",
+      "twitter api free",
+      "is twitter api free",
+      "free twitter api key",
+      "twitter api key free",
+      "twitter free api key",
+      "api twitter free",
+      "free twitter api alternative",
+    ],
+    badge: "Free Twitter API",
+    h1: "Free Twitter API — 1,000 calls, no card",
+    verdict:
+      "Looking for a free Twitter API? XFlux Free: 1,000 calls/month, 1 monitor, no credit card. Read-only public Twitter/X data (not the official developer portal).",
+    subtitle:
+      "People still search free twitter api, twitter free api, and api free twitter — same product as Free X API, worded for the old brand name. Register, copy a key, call REST or MCP. Live signed webhooks start on Starter ($19/mo).",
+    registerSrc: "seo_free_twitter_api",
+    facts: [
+      {
+        heading: "What “free Twitter API” means here",
+        data: "Independent freemium read API for public tweets — not developer.x.com. 1,000 successful REST/MCP calls per month; quota table: /docs/limits.",
+      },
+      {
+        heading: "Same key as Free X API",
+        data: "X rebranded Twitter; the Free tier is identical whether you landed on /free-twitter-api or /free-x-api. One account, one key.",
+      },
+      {
+        heading: "Monitor included",
+        data: "1 active @handle monitor with Dashboard hits. Free supports Test webhook pings; live monitor.hit POSTs need Starter+.",
+      },
+    ],
+    cards: [
+      {
+        title: "No card on Free",
+        text: "Register → Dashboard → API Keys. Call profiles, search, timelines.",
+      },
+      {
+        title: "1 free Twitter monitor",
+        text: "Watch one public account; keyword filters optional. Test Slack/Discord before upgrading.",
+      },
+      {
+        title: "Word-order variants",
+        text: "Whether you typed free twitter api, twitter free api, or api free twitter — this page is the match.",
+      },
+    ],
+    howTitle: "Get a free Twitter API key",
+    steps: [
+      {
+        title: "Create an account",
+        text: "No credit card on Free. Copy the key from Dashboard → API Keys.",
+      },
+      {
+        title: "Call REST or MCP",
+        text: "Bearer auth on /api/v1, or npx @xflux/xflux-mcp-server for Claude/Cursor.",
+      },
+      {
+        title: "Add a monitor when ready",
+        text: "Upgrade only for live webhooks, more calls, or extra monitors.",
+      },
+    ],
+    compareTitle: "Free Twitter API options",
+    compareBlurb:
+      "Official Twitter/X free tiers change often and often need a developer app. XFlux Free is self-serve read + one monitor.",
+    compareCols: { left: "Official Twitter/X (typical free)", right: "XFlux Free" },
+    compareRows: [
+      { label: "Signup", left: "Developer portal + review", right: "Self-serve, no card" },
+      { label: "Read API", left: "Limited / paid ramps", right: "1,000 calls/mo" },
+      { label: "Account monitor", left: "DIY poll or enterprise", right: "1 monitor + Dashboard" },
+      { label: "Live webhooks", left: "AAA / filtered stream $", right: "Starter+ ($19/mo)" },
+      { label: "Also called", left: "X API free tier", right: "Same product as /free-x-api" },
+    ],
+    codeTitle: "Smoke test",
+    code: `curl -H "Authorization: Bearer xflux_YOUR_KEY" \\
+  "https://www.xfluxapi.com/api/v1/search?query=from:elonmusk&max_results=10"`,
+    faqs: [
+      {
+        question: "Is there a free Twitter API in 2026?",
+        answer:
+          "Official access is limited. XFlux Free is a separate freemium Twitter/X read API: 1,000 calls/month + 1 monitor, no card — not an official partner.",
+      },
+      {
+        question: "Is free twitter api the same as free x api?",
+        answer:
+          "Yes for XFlux. Twitter was rebranded to X; /free-twitter-api and /free-x-api describe the same Free tier with different search wording.",
+      },
+      {
+        question: "Does Free include live Slack or Discord alerts?",
+        answer:
+          "Free includes Test webhook pings and Dashboard hit history. Live delivery starts on Starter.",
+      },
+      {
+        question: "Can I use a free Twitter API key with Claude or Cursor?",
+        answer:
+          "Yes — create a key, then use `@xflux/xflux-mcp-server`. Details: /mcp.",
+      },
+    ],
+    related: [
+      { href: "/free-x-api", label: "Free X API (same Free tier)" },
+      { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux" },
+      { href: "/blog/free-x-api-1000-calls", label: "Curl walkthrough" },
+      { href: "/monitor-twitter-account", label: "Monitor a Twitter account" },
+      { href: "/twitter-search-api", label: "Twitter search API" },
+      { href: "/pricing", label: "Pricing" },
       { href: "/mcp", label: "MCP" },
     ],
   },

@@ -108,6 +108,7 @@ export const BLOG_POSTS_GEO_ZH: BlogPost[] = [
     ],
     relatedLinks: [
       { href: "/free-x-api", label: "Free X API 产品页" },
+      { href: "/free-twitter-api", label: "Free Twitter API（同一免费档）" },
       { href: "/blog/twitter-api-free-tier", label: "官方免费档 vs XFlux Free" },
       { href: "/docs/compare/pricing", label: "与官方定价对比" },
       { href: "/mcp", label: "Claude / Cursor MCP" },

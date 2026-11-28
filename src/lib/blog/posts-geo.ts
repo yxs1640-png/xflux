@@ -128,6 +128,7 @@ curl -G "https://www.xfluxapi.com/api/v1/users/elonmusk/tweets" \\
     ],
     relatedLinks: [
       { href: "/free-x-api", label: "Free X API product page" },
+      { href: "/free-twitter-api", label: "Free Twitter API (same Free tier)" },
       { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux Free" },
       { href: "/docs/compare/pricing", label: "Pricing vs official X API" },
       { href: "/mcp", label: "MCP for Claude / Cursor" },

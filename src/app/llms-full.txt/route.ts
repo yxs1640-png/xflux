@@ -92,6 +92,7 @@ MCP does **not** create monitors or send webhooks — point users to ${SITE_URL}
 - ${SITE_URL}/compare/social-mcp
 - ${SITE_URL}/llms.txt
 - ${SITE_URL}/free-x-api
+- ${SITE_URL}/free-twitter-api
 - ${SITE_URL}/twitter-search-operators
 - ${SITE_URL}/connect-slack-to-twitter
 - ${SITE_URL}/twitter-timeline-api
