@@ -86,8 +86,29 @@ model User {
   customSignals       CustomSignal[]
   signalSubmissions   SignalTopicSubmission[]
   communityTopics     CommunitySignalTopic[]
+  cardFingerprints    CardFingerprint[]
 
   @@index([signupSource])
+}
+
+/**
+ * Stripe card.fingerprint → first user who bound it.
+ * Blocks the same physical card from powering trials/subs on multiple accounts.
+ */
+model CardFingerprint {
+  id                      String   @id @default(cuid())
+  fingerprint             String   @unique
+  userId                  String
+  stripeCustomerId        String?
+  stripePaymentMethodId   String?
+  brand                   String?
+  last4                   String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model ApiKey {

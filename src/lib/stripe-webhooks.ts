@@ -14,9 +14,15 @@ import {
 } from "./billing";
 import { planTierFromPriceId } from "./stripe-plans";
 import { markStarterTrialUsed } from "./billing-trial";
+import {
+  claimCardFingerprint,
+  markDuplicateCardAbuse,
+  resolveSubscriptionCardFingerprint,
+} from "./card-fingerprint";
 import { AnalyticsEvents } from "./analytics/events";
 import { identifyServerUser, trackServerEvent } from "./analytics/server";
 import { prisma } from "./db";
+import { getStripe } from "./stripe";
 
 function periodEnd(subscription: Stripe.Subscription): Date | null {
   const end = subscription.current_period_end;
@@ -52,18 +58,78 @@ function stripeSnapshot(subscription: Stripe.Subscription) {
   };
 }
 
+/**
+ * Enforce one card fingerprint → one account for active/trialing subs.
+ * Cancels the new subscription and bans the duplicate account when conflicted.
+ */
+async function enforceUniqueCardFingerprint(
+  subscription: Stripe.Subscription,
+  userId: string
+): Promise<"ok" | "blocked" | "skipped"> {
+  const status = subscription.status;
+  if (status !== "active" && status !== "trialing") return "skipped";
+
+  const card = await resolveSubscriptionCardFingerprint(subscription);
+  if (!card) return "skipped";
+
+  const claim = await claimCardFingerprint({ userId, card });
+  if (claim.ok) return "ok";
+
+  const stripe = getStripe();
+  try {
+    await stripe.subscriptions.cancel(subscription.id, {
+      invoice_now: false,
+      prorate: false,
+    });
+  } catch (err) {
+    console.error("[card-fingerprint] failed to cancel duplicate subscription", {
+      subscriptionId: subscription.id,
+      userId,
+      ownerUserId: claim.ownerUserId,
+      err,
+    });
+  }
+
+  await resetUserToFree(userId, {
+    stripeCustomerId: stripeSnapshot(subscription).stripeCustomerId,
+    stripeSubscriptionId: null,
+    stripePriceId: null,
+    subscriptionStatus: "canceled",
+    subscriptionPeriodEnd: null,
+  });
+  await markStarterTrialUsed(userId);
+  await markDuplicateCardAbuse(userId);
+
+  await trackServerEvent(userId, AnalyticsEvents.CARD_REUSE_BLOCKED, {
+    owner_user_id: claim.ownerUserId,
+    subscription_id: subscription.id,
+    card_brand: card.brand,
+    card_last4: card.last4,
+  });
+
+  console.warn("[card-fingerprint] blocked duplicate card binding", {
+    userId,
+    ownerUserId: claim.ownerUserId,
+    subscriptionId: subscription.id,
+    brand: card.brand,
+    last4: card.last4,
+  });
+
+  return "blocked";
+}
+
 async function syncSubscription(
   subscription: Stripe.Subscription,
   fallbackUserId?: string
-) {
+): Promise<"ok" | "blocked" | "skipped"> {
   const userId = subscription.metadata?.userId || fallbackUserId;
-  if (!userId) return;
+  if (!userId) return "skipped";
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { planTier: true, pendingPlanTier: true },
   });
-  if (!user) return;
+  if (!user) return "skipped";
 
   const status = subscription.status;
   const snapshot = stripeSnapshot(subscription);
@@ -78,8 +144,11 @@ async function syncSubscription(
       previous_plan_id: user.planTier,
       subscription_status: status,
     });
-    return;
+    return "ok";
   }
+
+  const cardGate = await enforceUniqueCardFingerprint(subscription, userId);
+  if (cardGate === "blocked") return "blocked";
 
   if (subscription.cancel_at_period_end) {
     const activeTier = planFromSubscription(subscription);
@@ -94,7 +163,7 @@ async function syncSubscription(
       subscription_status: status,
       via: "stripe_webhook_cancel_scheduled",
     });
-    return;
+    return "ok";
   }
 
   if (user.pendingPlanTier === PlanTier.FREE) {
@@ -108,7 +177,7 @@ async function syncSubscription(
       data: snapshot,
     });
     await maybeApplyPendingPlanChange(userId);
-    return;
+    return "ok";
   }
 
   if (isPlanDowngrade(user.planTier, newPlanTier)) {
@@ -119,7 +188,7 @@ async function syncSubscription(
       subscription_status: status,
       via: "stripe_webhook_downgrade_scheduled",
     });
-    return;
+    return "ok";
   }
 
   if (isPlanUpgrade(user.planTier, newPlanTier)) {
@@ -134,7 +203,7 @@ async function syncSubscription(
       via: "stripe_webhook",
       starter_trial: status === "trialing",
     });
-    return;
+    return "ok";
   }
 
   await prisma.user.update({
@@ -150,6 +219,7 @@ async function syncSubscription(
     subscription_status: status,
     via: "stripe_webhook",
   });
+  return "ok";
 }
 
 export { syncSubscription };
@@ -164,7 +234,7 @@ export async function syncUserBillingFromStripe(
   transactionId?: string;
   reason?: string;
 }> {
-  const stripe = (await import("./stripe")).getStripe();
+  const stripe = getStripe();
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { stripeCustomerId: true, planTier: true },
@@ -174,11 +244,20 @@ export async function syncUserBillingFromStripe(
   async function applySubscription(subscription: Stripe.Subscription) {
     const meta = { ...subscription.metadata, userId };
     subscription.metadata = meta;
-    await syncSubscription(subscription, userId);
+    const syncResult = await syncSubscription(subscription, userId);
     const updated = await prisma.user.findUnique({
       where: { id: userId },
       select: { planTier: true, subscriptionStatus: true },
     });
+    if (syncResult === "blocked") {
+      return {
+        synced: false,
+        planTier: updated?.planTier,
+        subscriptionStatus: updated?.subscriptionStatus,
+        transactionId: subscription.id,
+        reason: "card_reuse_blocked",
+      };
+    }
     return {
       synced: true,
       planTier: updated?.planTier,
@@ -186,6 +265,8 @@ export async function syncUserBillingFromStripe(
       transactionId: subscription.id,
     };
   }
+
+  const expandPm = ["default_payment_method"] as const;
 
   if (checkoutSessionId) {
     const session = await stripe.checkout.sessions.retrieve(checkoutSessionId);
@@ -210,7 +291,9 @@ export async function syncUserBillingFromStripe(
           : session.subscription?.id;
 
       if (subscriptionId) {
-        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId, {
+          expand: [...expandPm],
+        });
         if (session.metadata?.planTier) {
           subscription.metadata = {
             ...subscription.metadata,
@@ -234,6 +317,7 @@ export async function syncUserBillingFromStripe(
     customer: customerId,
     status: "all",
     limit: 10,
+    expand: ["data.default_payment_method"],
   });
 
   const active = subs.data.find((s) => s.status === "active" || s.status === "trialing");
@@ -258,8 +342,10 @@ export async function handleStripeWebhookEvent(event: Stripe.Event) {
 
       if (!userId || !subscriptionId) break;
 
-      const stripe = (await import("./stripe")).getStripe();
-      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+      const stripe = getStripe();
+      const subscription = await stripe.subscriptions.retrieve(subscriptionId, {
+        expand: ["default_payment_method"],
+      });
       subscription.metadata.userId = userId;
       if (session.metadata?.planTier) {
         subscription.metadata.planTier = session.metadata.planTier;

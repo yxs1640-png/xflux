@@ -17,6 +17,7 @@ export const AnalyticsEvents = {
   CHECKOUT_CANCELED: "checkout_canceled",
   SUBSCRIPTION_UPDATED: "subscription_updated",
   SUBSCRIPTION_CANCELED: "subscription_canceled",
+  CARD_REUSE_BLOCKED: "card_reuse_blocked",
 
   // Product activation
   API_KEY_CREATED: "api_key_created",
