@@ -40,20 +40,38 @@ export const LONG_TAIL_LANDINGS: LongTailLanding[] = [
     slug: "twitter-account-activity-api",
     path: "/twitter-account-activity-api",
     primaryKeyword: "twitter account activity api",
-    title: "Free Twitter Account Activity API Alt — 1 Monitor, No AAA",
+    title: "Twitter Account Activity API Alternative — No Enterprise",
     description:
-      "Skip enterprise Twitter Account Activity API: Free 1 public @handle monitor, keyword filters, Dashboard hits. Test Discord/Slack/HTTPS webhooks free; live push when you upgrade.",
+      "Searching Twitter Account Activity API? Self-serve alt for public @handles: Free 1 monitor + Dashboard hits. Test Discord/Slack/HTTPS webhooks free; live push from Starter — no AAA sales cycle.",
     keywords: [
       "twitter account activity api",
       "account activity api twitter",
       "twitter aaa api",
       "x account activity api",
+      "account activity api",
+      "twitter account activity api alternative",
     ],
     badge: "Account Activity API alternative",
-    h1: "Twitter Account Activity API–style alerts without enterprise AAA",
+    h1: "Twitter Account Activity API alternative — public account alerts",
+    verdict:
+      "Skip enterprise AAA: watch public @accounts → Dashboard or signed webhooks. Free 1 monitor; live POSTs from $19/mo Starter.",
     subtitle:
-      "Official Account Activity API (AAA) is enterprise-gated. If you only need new tweets from specific public accounts, XFlux account monitors + signed HTTP webhooks cover the same job at Starter pricing.",
+      "Official Account Activity API (AAA) is enterprise-gated. If you only need new tweets from specific public accounts, XFlux monitors + signed HTTP webhooks cover that job without a partner application — Free to test, Starter for live push.",
     registerSrc: "seo_twitter_aaa",
+    facts: [
+      {
+        heading: "What you get instead of AAA",
+        data: "New public tweets from watched @handles, optional keyword filters, Dashboard hit history. Not the full official AAA event catalog (follows, DMs, etc.).",
+      },
+      {
+        heading: "Access & pricing",
+        data: "Self-serve signup. Free: 1 monitor + Test webhook. Starter $19/mo: live monitor.hit POSTs. Limits: /docs/limits.",
+      },
+      {
+        heading: "Delivery targets",
+        data: "Discord, Slack Incoming Webhook, Make.com, n8n, or custom HTTPS with HMAC-SHA256 — /docs/webhooks. Walkthrough: /twitter-account-activity-api-example.",
+      },
+    ],
     cards: [
       {
         title: "Watch named @accounts",
@@ -125,15 +143,21 @@ export const LONG_TAIL_LANDINGS: LongTailLanding[] = [
         answer:
           "Free can save a URL and send Test pings. Live monitor.hit delivery starts on Starter ($19/mo). Hits always appear in the Dashboard.",
       },
+      {
+        question: "Account Activity API vs timeline API?",
+        answer:
+          "AAA-style alerts are always-on push for watched accounts (monitors). Timeline is on-demand pull of recent tweets — /twitter-timeline-api. Most “notify me when they post” jobs want monitors.",
+      },
     ],
     related: [
-      { href: "/twitter-webhook", label: "Twitter webhook hub" },
+      { href: "/monitor-twitter-account", label: "Monitor a Twitter account" },
+      { href: "/twitter-account-activity-api-example", label: "AAA-style setup example" },
       { href: "/account-activity-api-alternative", label: "Account Activity API alternative" },
+      { href: "/twitter-webhook", label: "Twitter webhook hub" },
       { href: "/twitter-slack-alerts", label: "Twitter → Slack alerts" },
       { href: "/twitter-discord-alerts", label: "Twitter → Discord alerts" },
-      { href: "/blog/twitter-to-discord-alerts", label: "Discord Twitter guide (blog)" },
-      { href: "/monitor-twitter-account-webhook", label: "Monitor → webhook" },
-      { href: "/blog/twitter-webhooks-account-alerts", label: "Webhook setup guide (blog)" },
+      { href: "/twitter-timeline-api", label: "Twitter timeline API" },
+      { href: "/free-x-api", label: "Free X API tier" },
       { href: "/docs/webhooks", label: "Webhook docs" },
     ],
   },
@@ -798,20 +822,23 @@ app.post(
     slug: "twitter-crypto-signals",
     path: "/twitter-crypto-signals",
     primaryKeyword: "twitter crypto trading signals",
-    title: "Free Twitter Crypto Monitor — KOL Alerts & Search",
+    title: "Twitter Crypto Signals — KOL Monitors & Alerts",
     description:
-      "Free Twitter crypto monitor: watch KOLs and project accounts, filter token keywords, Dashboard hits. Live Discord/Slack webhooks when you upgrade — no spreadsheet stalking.",
+      "Twitter crypto signals from the accounts you choose: watch KOLs, filter cashtags, Dashboard hits free. Live Discord/Slack webhooks on Starter — not a paid signal Telegram group.",
     keywords: [
       "twitter crypto trading signals",
       "free crypto signals twitter",
       "twitter crypto signals",
       "crypto trading signals twitter",
       "crypto kol twitter alerts",
+      "crypto twitter alerts",
     ],
     badge: "Crypto signals on X",
-    h1: "Twitter crypto trading signals from account monitors",
+    h1: "Twitter crypto signals — monitor KOLs, not a signal group",
+    verdict:
+      "Watch public crypto @handles + keyword filters. Free 1 monitor + Dashboard. Live Discord/Slack webhooks from Starter ($19/mo).",
     subtitle:
-      "Most “free crypto signals Twitter” searches want timely posts from KOLs and projects — not a paid signal group. Watch public @handles, filter cashtags, alert Discord/Slack via Twitter webhooks.",
+      "Most “free crypto signals Twitter” searches want timely posts from KOLs and projects — not a paid signal group. Watch public @handles, filter cashtags, alert Discord/Slack via Twitter webhooks. Product path: /monitor-twitter-account · use case: /use-cases/crypto-alerts.",
     registerSrc: "seo_crypto_signals",
     cards: [
       {
@@ -1144,9 +1171,9 @@ def xflux_webhook():
     slug: "monitor-twitter-account",
     path: "/monitor-twitter-account",
     primaryKeyword: "monitor twitter account",
-    title: "Monitor Twitter Account Free — Stop DIY Polling",
+    title: "Monitor Twitter Account — Free Alerts, No DIY Poller",
     description:
-      "Monitor Twitter account free: 1 public @handle, optional keywords, Dashboard hit history. Test Discord/Slack/HTTPS webhooks on Free; live push when you upgrade. Stop DIY /tweets polling.",
+      "Monitor a Twitter account for new tweets: Free 1 public @handle, keyword filters, Dashboard hits. Test Discord/Slack/HTTPS webhooks free; live push on Starter. Tweet monitoring without a cron.",
     keywords: [
       "monitor twitter",
       "monitor twitter account",
@@ -1155,13 +1182,16 @@ def xflux_webhook():
       "track twitter account",
       "twitter monitor",
       "twitter monitor crypto",
+      "tweet monitoring",
+      "twitter monitoring",
+      "monitor tweets",
     ],
     badge: "Account monitor",
-    h1: "Monitor a Twitter account without building a poller",
+    h1: "Monitor a Twitter account — alerts without a DIY poller",
     verdict:
       "Watch 1 public @handle free: keyword filters, Dashboard history. Live Discord/Slack/HTTPS webhooks from Starter ($19/mo).",
     subtitle:
-      "Add a public @handle, optional keywords, and see new posts in the Dashboard. Free includes 1 monitor. Webhooks for Discord/Slack/HTTPS when you upgrade — details at /monitor-twitter-account-webhook.",
+      "Add a public @handle, optional keywords, and see new posts in the Dashboard. Free includes 1 monitor for tweet monitoring. Webhooks for Discord/Slack/HTTPS when you upgrade — details at /monitor-twitter-account-webhook.",
     registerSrc: "seo_monitor_account",
     facts: [
       {
@@ -1233,12 +1263,19 @@ def xflux_webhook():
         question: "Where is the monitor-to-webhook setup?",
         answer: "/monitor-twitter-account-webhook and /docs/monitors.",
       },
+      {
+        question: "Is this the same as Twitter Account Activity API?",
+        answer:
+          "Same job for many teams (alert when public @handles post), different product. Comparison: /twitter-account-activity-api. XFlux is not official AAA.",
+      },
     ],
     related: [
       { href: "/monitor-twitter-account-webhook", label: "Monitor → webhook" },
+      { href: "/twitter-account-activity-api", label: "Account Activity API alt" },
       { href: "/twitter-webhook", label: "Twitter webhook hub" },
+      { href: "/use-cases/crypto-alerts", label: "Crypto alerts use case" },
       { href: "/twitter-crypto-signals", label: "Crypto signals path" },
-      { href: "/discord-twitter-bot", label: "Discord Twitter bot" },
+      { href: "/twitter-timeline-api", label: "Timeline API (pull)" },
       { href: "/docs/monitors", label: "Monitor docs" },
       { href: "/free-x-api", label: "Free X API tier" },
     ],
@@ -1563,10 +1600,12 @@ def xflux_webhook():
       { href: "/free-twitter-api", label: "Free Twitter API (same Free tier)" },
       { href: "/blog/free-x-api-1000-calls", label: "Free X API key walkthrough" },
       { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux" },
+      { href: "/twitter-timeline-api", label: "Twitter timeline API" },
+      { href: "/twitter-account-activity-api", label: "Account Activity API alt" },
+      { href: "/monitor-twitter-account", label: "Monitor Twitter" },
+      { href: "/twitter-search-api", label: "Search API" },
       { href: "/pricing", label: "Pricing" },
       { href: "/docs/compare/pricing", label: "vs official pricing" },
-      { href: "/twitter-search-api", label: "Search API" },
-      { href: "/monitor-twitter-account", label: "Monitor Twitter" },
       { href: "/mcp", label: "MCP" },
     ],
   },
@@ -1679,7 +1718,9 @@ def xflux_webhook():
       { href: "/free-x-api", label: "Free X API (same Free tier)" },
       { href: "/blog/twitter-api-free-tier", label: "Official free tier vs XFlux" },
       { href: "/blog/free-x-api-1000-calls", label: "Curl walkthrough" },
+      { href: "/twitter-timeline-api", label: "Twitter timeline API" },
       { href: "/monitor-twitter-account", label: "Monitor a Twitter account" },
+      { href: "/twitter-account-activity-api", label: "Account Activity API alt" },
       { href: "/twitter-search-api", label: "Twitter search API" },
       { href: "/pricing", label: "Pricing" },
       { href: "/mcp", label: "MCP" },
@@ -1689,22 +1730,24 @@ def xflux_webhook():
     slug: "twitter-timeline-api",
     path: "/twitter-timeline-api",
     primaryKeyword: "twitter timeline api",
-    title: "Free Twitter Timeline API — User Tweets by @handle",
+    title: "Twitter Timeline API — GET User Tweets by @handle",
     description:
-      "Free Twitter timeline API for a public @handle: GET /users/:username/tweets. 1,000 calls/month, no card. Same read in MCP as xflux_get_user_tweets.",
+      "Twitter timeline API for one public @handle: GET /users/:username/tweets. Free 1,000 calls/month, no card. MCP: xflux_get_user_tweets. Need push alerts instead? Use account monitors.",
     keywords: [
       "twitter timeline api",
       "x timeline api",
       "get user tweets api",
       "twitter user timeline api",
+      "user timeline api",
       "fetch twitter timeline",
+      "twitter api get user tweets",
     ],
     badge: "User timeline",
-    h1: "Twitter timeline API for one public account",
+    h1: "Twitter timeline API — recent tweets for one @handle",
     verdict:
-      "GET /api/v1/users/:username/tweets for public timelines. Free: 1,000 calls/mo. MCP: xflux_get_user_tweets.",
+      "GET /api/v1/users/:username/tweets for public timelines. Free: 1,000 calls/mo, no card. MCP: xflux_get_user_tweets.",
     subtitle:
-      "Pull recent public tweets for an @handle without the official X user-timeline product. One GET on XFlux, or the MCP tool xflux_get_user_tweets. Free tier: 1,000 calls/month. Always-on watches belong on monitors, not a polling loop.",
+      "Pull recent public tweets for an @handle without the official X user-timeline product. One GET on XFlux — or the MCP tool xflux_get_user_tweets. Free: 1,000 calls/month. Always-on “notify me when they post” jobs belong on monitors, not a cron loop.",
     registerSrc: "seo_timeline_api",
     facts: [
       {
@@ -1713,11 +1756,11 @@ def xflux_webhook():
       },
       {
         heading: "Quota",
-        data: "Shares Free 1,000 calls/month with profiles and search. Monitor polling is separate.",
+        data: "Shares Free 1,000 calls/month with profiles and search. Monitor polling is separate and does not burn this quota.",
       },
       {
         heading: "Push vs pull",
-        data: "For every new tweet to Slack/HTTPS, use /monitor-twitter-account instead of cron + timeline.",
+        data: "Timeline = on-demand pull. For every new tweet → Slack/Discord/HTTPS, use /monitor-twitter-account (or AAA-style path: /twitter-account-activity-api).",
       },
     ],
     cards: [
@@ -1738,7 +1781,7 @@ def xflux_webhook():
     steps: [
       {
         title: "Create a free key",
-        text: "Register → Dashboard → API Keys. No credit card on Free.",
+        text: "Register → Dashboard → API Keys. No credit card on Free. Tier overview: /free-x-api.",
       },
       {
         title: "GET the username path",
@@ -1768,12 +1811,19 @@ def xflux_webhook():
         answer:
           "Timeline is one account’s recent posts. Search is a query (from:, lang:, phrases) across public tweets — see /twitter-search-api.",
       },
+      {
+        question: "When should I use a monitor instead of the timeline API?",
+        answer:
+          "Use timeline for on-demand reads and backfills. Use /monitor-twitter-account when you want always-on alerts (Dashboard or webhooks) without writing a poller.",
+      },
     ],
     related: [
+      { href: "/free-x-api", label: "Free X API" },
+      { href: "/monitor-twitter-account", label: "Monitor Twitter account" },
+      { href: "/twitter-account-activity-api", label: "Account Activity API alt" },
       { href: "/twitter-user-lookup", label: "User lookup API" },
       { href: "/twitter-search-api", label: "Search API" },
       { href: "/docs/api", label: "API reference" },
-      { href: "/free-x-api", label: "Free X API" },
       { href: "/mcp", label: "MCP" },
     ],
   },
