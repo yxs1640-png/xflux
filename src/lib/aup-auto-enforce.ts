@@ -1,10 +1,11 @@
 import "server-only";
 
-import { MonitorStatus } from "@prisma/client";
+import { MonitorStatus, PlanTier } from "@prisma/client";
 import { Resend } from "resend";
 import { isBannedUserDetail } from "@/lib/abuse-guard";
 import { prisma } from "@/lib/db";
 import { FEEDBACK_FROM_EMAIL } from "@/lib/feedback-config";
+import { enforcePlanLimits } from "@/lib/plan-limits";
 import { getStripe } from "@/lib/stripe";
 
 /** Trial burn that looks like farm search abuse (not normal product use). */
@@ -145,6 +146,17 @@ export async function maybeAutoEnforceAup(userId: string): Promise<AupAutoAction
     where: { userId, isActive: true },
     data: { isActive: false },
   });
+
+  // Align intervals / excess monitors to Free, then pause ALL monitors for bans
+  // (stricter than a normal Free downgrade, which may keep 1 active monitor).
+  try {
+    await enforcePlanLimits(userId, PlanTier.FREE, PlanTier.BASIC);
+  } catch (err) {
+    console.error("[aup-auto-enforce] enforcePlanLimits failed", {
+      userId,
+      err: err instanceof Error ? err.message : err,
+    });
+  }
   await prisma.monitorTask.updateMany({
     where: { userId, isActive: true },
     data: { isActive: false, status: MonitorStatus.PAUSED },

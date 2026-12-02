@@ -84,8 +84,13 @@ export default function AcceptableUsePage() {
             <p>
               We may investigate suspected violations and suspend or terminate accounts — including
               free trials — without prior notice and without refund. We may cancel a trial and
-              return the account to the Free plan when we detect abuse or fair-use violations. We
-              may report illegal activity to authorities where appropriate.
+              return the account to the Free plan when we detect abuse or fair-use violations.
+              Suspension may include deactivating API keys and pausing monitors. Plan downgrades
+              also apply Free monitor and webhook limits (see{" "}
+              <a href="/docs/limits#plan-changes" className="text-sky-400 hover:text-sky-300">
+                Plans &amp; Limits
+              </a>
+              ). We may report illegal activity to authorities where appropriate.
             </p>
           </Section>
 

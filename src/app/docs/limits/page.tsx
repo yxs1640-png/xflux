@@ -4,6 +4,10 @@ import { pageMetadata } from "@/lib/seo";
 import { DocHeading } from "@/components/docs/doc-blocks";
 import { PLANS } from "@/lib/constants";
 import {
+  PLAN_MONITOR_LIMITS,
+  PLAN_MONITOR_MIN_INTERVAL,
+} from "@/lib/quota";
+import {
   PLAN_RATE_LIMITS_PER_MINUTE,
   STARTER_TRIAL_DAILY_SOFT_CAP,
   STARTER_TRIAL_RATE_LIMIT_PER_MINUTE,
@@ -159,7 +163,8 @@ export default function LimitsDocsPage() {
             </li>
             <li>
               We may cancel a trial and suspend API access for fair-use or AUP violations (no charge
-              for the trial period)
+              for the trial period). Suspended accounts may have monitors paused — see plan changes
+              below.
             </li>
           </ul>
           <p className="text-zinc-500 text-sm mb-8">
@@ -170,10 +175,48 @@ export default function LimitsDocsPage() {
       ) : null}
 
       <DocHeading id="monitor-quota">Monitor quota</DocHeading>
-      <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm">
+      <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm mb-8">
         <li>Monitor polling does not consume API quota</li>
-        <li>Active monitor count limited by plan</li>
-        <li>Minimum check interval enforced per plan (see Monitors doc)</li>
+        <li>
+          Active monitor count limited by plan (Free: {PLAN_MONITOR_LIMITS.FREE}, Starter:{" "}
+          {PLAN_MONITOR_LIMITS.BASIC})
+        </li>
+        <li>
+          Minimum check interval enforced per plan (Free: {PLAN_MONITOR_MIN_INTERVAL.FREE}s,
+          Starter+: {PLAN_MONITOR_MIN_INTERVAL.BASIC}s) — see Monitors doc
+        </li>
+        <li>
+          Free can save a webhook URL and send test pings;{" "}
+          <strong className="text-zinc-300">live monitor.hit delivery requires Starter+</strong>
+        </li>
+      </ul>
+
+      <DocHeading id="plan-changes">Plan changes &amp; downgrades</DocHeading>
+      <p className="text-zinc-400 text-sm mb-4">
+        When your plan changes (upgrade, downgrade, trial end/cancel, or account suspension),
+        monitor and webhook entitlements are adjusted to match the new plan.
+      </p>
+      <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm mb-8">
+        <li>
+          <strong className="text-zinc-300">Downgrade to Free</strong> (including after a canceled
+          trial): at most {PLAN_MONITOR_LIMITS.FREE} monitor stays within Free limits; any extras
+          are paused. Check intervals below Free&apos;s minimum are raised to{" "}
+          {PLAN_MONITOR_MIN_INTERVAL.FREE}s.
+        </li>
+        <li>
+          <strong className="text-zinc-300">Webhooks:</strong> live hit delivery stops on Free.
+          Saved URLs may remain for configuration/testing; resume live delivery by upgrading to
+          Starter+.
+        </li>
+        <li>
+          <strong className="text-zinc-300">AUP / fair-use suspension:</strong> we may pause
+          monitors and deactivate API keys in addition to canceling a trial. See the{" "}
+          <Link href="/acceptable-use" className="text-sky-400 hover:underline">
+            Acceptable Use Policy
+          </Link>
+          .
+        </li>
+        <li>Upgrading restores higher monitor counts, faster intervals, and live webhooks.</li>
       </ul>
 
       <DocHeading id="errors">HTTP errors</DocHeading>
