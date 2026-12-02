@@ -1,10 +1,12 @@
 import { PlanTier } from "@prisma/client";
 import { NextResponse } from "next/server";
+import { scheduleAupAutoEnforce } from "./aup-auto-enforce";
 import { checkAndConsumeQuota } from "./quota";
 import {
   applyQuotaHeaders,
   applyRateLimitHeaders,
   checkAndConsumeRateLimit,
+  checkAndConsumeTrialDailyCap,
   rateLimitExceededResponse,
   RateLimitSnapshot,
 } from "./rate-limit";
@@ -19,11 +21,31 @@ export type ApiLimitsResult =
 
 export async function enforceApiRequestLimits(
   userId: string,
-  planTier: PlanTier
+  planTier: PlanTier,
+  subscriptionStatus?: string | null
 ): Promise<ApiLimitsResult> {
-  const rateLimit = await checkAndConsumeRateLimit(userId, planTier);
+  const rateLimit = await checkAndConsumeRateLimit(
+    userId,
+    planTier,
+    subscriptionStatus
+  );
   if (!rateLimit.allowed) {
     return { ok: false, response: rateLimitExceededResponse(rateLimit) };
+  }
+
+  if (subscriptionStatus === "trialing") {
+    const daily = await checkAndConsumeTrialDailyCap(userId);
+    if (!daily.allowed) {
+      return {
+        ok: false,
+        response: rateLimitExceededResponse(daily, {
+          code: "TRIAL_DAILY_LIMIT",
+          window: "1d",
+          error:
+            "Starter trial daily fair-use limit exceeded — try again after UTC midnight, or upgrade",
+        }),
+      };
+    }
   }
 
   const quota = await checkAndConsumeQuota(userId);
@@ -44,6 +66,12 @@ export async function enforceApiRequestLimits(
     applyQuotaHeaders(response, quota);
     applyRateLimitHeaders(response, rateLimit);
     return { ok: false, response };
+  }
+
+  // Trial farm tripwire: high quota burn + multi-key / sub-5s monitor → ban + email.
+  // Cheap no-op for normal users (cooldown + thresholds inside).
+  if (quota.limit - quota.remaining >= 10_000) {
+    scheduleAupAutoEnforce(userId);
   }
 
   return { ok: true, quota, rateLimit };

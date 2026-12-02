@@ -18,7 +18,11 @@ export async function withApiAuth(
     );
   }
 
-  const limits = await enforceApiRequestLimits(auth.userId, auth.planTier);
+  const limits = await enforceApiRequestLimits(
+    auth.userId,
+    auth.planTier,
+    auth.subscriptionStatus
+  );
   if (!limits.ok) {
     return limits.response;
   }

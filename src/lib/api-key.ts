@@ -5,7 +5,12 @@ import { hashApiKey } from "./api-key-crypto";
 
 export async function validateApiKey(
   key: string | null
-): Promise<{ userId: string; apiKeyId: string; planTier: PlanTier } | null> {
+): Promise<{
+  userId: string;
+  apiKeyId: string;
+  planTier: PlanTier;
+  subscriptionStatus: string | null;
+} | null> {
   if (!key || !key.startsWith("xflux_")) return null;
 
   const hash = hashApiKey(key);
@@ -30,6 +35,7 @@ export async function validateApiKey(
     userId: apiKey.userId,
     apiKeyId: apiKey.id,
     planTier: user.planTier,
+    subscriptionStatus: user.subscriptionStatus,
   };
 }
 

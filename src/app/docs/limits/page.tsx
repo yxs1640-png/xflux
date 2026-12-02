@@ -3,7 +3,11 @@ import { PlanTier } from "@prisma/client";
 import { pageMetadata } from "@/lib/seo";
 import { DocHeading } from "@/components/docs/doc-blocks";
 import { PLANS } from "@/lib/constants";
-import { PLAN_RATE_LIMITS_PER_MINUTE } from "@/lib/rate-limit";
+import {
+  PLAN_RATE_LIMITS_PER_MINUTE,
+  STARTER_TRIAL_DAILY_SOFT_CAP,
+  STARTER_TRIAL_RATE_LIMIT_PER_MINUTE,
+} from "@/lib/rate-limit";
 import {
   isStarterTrialOfferActive,
   STARTER_TRIAL_DAYS,
@@ -116,7 +120,54 @@ export default function LimitsDocsPage() {
           Monthly quota headers: <code className="text-zinc-300">X-Quota-Limit</code>,{" "}
           <code className="text-zinc-300">X-Quota-Remaining</code>
         </li>
+        <li>
+          Starter <strong className="text-zinc-300">trials</strong> use a tighter per-minute cap
+          than paid Starter — see below.
+        </li>
       </ul>
+
+      {isStarterTrialOfferActive() ? (
+        <>
+          <DocHeading id="starter-trial">Starter trial fair use</DocHeading>
+          <p className="text-zinc-400 text-sm mb-4">
+            The limited-time {STARTER_TRIAL_DAYS}-day Starter trial (card required; one per account)
+            is for evaluating XFlux. Trials share Starter monthly quota and monitor entitlements,
+            but have extra fair-use controls. See also our{" "}
+            <Link href="/acceptable-use" className="text-sky-400 hover:underline">
+              Acceptable Use Policy
+            </Link>
+            .
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm mb-4">
+            <li>
+              Trial per-minute limit:{" "}
+              <code className="text-zinc-300">{STARTER_TRIAL_RATE_LIMIT_PER_MINUTE}</code>{" "}
+              requests/minute (paid Starter:{" "}
+              <code className="text-zinc-300">{PLAN_RATE_LIMITS_PER_MINUTE.BASIC}</code>)
+            </li>
+            <li>
+              Trial daily soft cap:{" "}
+              <code className="text-zinc-300">
+                {STARTER_TRIAL_DAILY_SOFT_CAP.toLocaleString()}
+              </code>{" "}
+              API calls per UTC day. Exceeding returns HTTP 429 with code{" "}
+              <code className="text-zinc-300">TRIAL_DAILY_LIMIT</code>
+            </li>
+            <li>
+              Do not use trials for multi-account farming, production-scale extraction, or to
+              circumvent Free/paid limits
+            </li>
+            <li>
+              We may cancel a trial and suspend API access for fair-use or AUP violations (no charge
+              for the trial period)
+            </li>
+          </ul>
+          <p className="text-zinc-500 text-sm mb-8">
+            After the trial converts to paid Starter, the paid per-minute limit applies and the
+            trial daily soft cap no longer applies.
+          </p>
+        </>
+      ) : null}
 
       <DocHeading id="monitor-quota">Monitor quota</DocHeading>
       <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm">
@@ -150,9 +201,11 @@ export default function LimitsDocsPage() {
             <tr className="border-b border-zinc-800/50">
               <td className="p-3 font-mono">429</td>
               <td className="p-3">
-                Monthly quota exceeded (<code className="text-zinc-400">QUOTA_EXCEEDED</code>)
-                or per-minute rate limit (
-                <code className="text-zinc-400">RATE_LIMIT_EXCEEDED</code>)
+                Monthly quota exceeded (<code className="text-zinc-400">QUOTA_EXCEEDED</code>),
+                per-minute rate limit (
+                <code className="text-zinc-400">RATE_LIMIT_EXCEEDED</code>), or Starter trial
+                daily fair-use cap (
+                <code className="text-zinc-400">TRIAL_DAILY_LIMIT</code>)
               </td>
             </tr>
             <tr>

@@ -26,7 +26,7 @@ export default function AcceptableUsePage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h1 className="text-3xl font-bold text-white mb-2">Acceptable Use Policy</h1>
           <p className="text-sm text-zinc-500 mb-10">
-            Last updated: {LEGAL.effectiveDate} · {LEGAL.companyName}
+            Last updated: December 2, 2026 · {LEGAL.companyName}
           </p>
 
           <Section title="1. Purpose">
@@ -65,16 +65,27 @@ export default function AcceptableUsePage() {
 
           <Section title="4. Rate limits & fair use">
             <p>
-              Each plan includes monthly API quotas and monitor limits. Automated traffic must stay
-              within documented limits. We may throttle or suspend accounts that degrade service
-              quality for others.
+              Each plan includes monthly API quotas, per-minute rate limits, and monitor limits.
+              Automated traffic must stay within documented limits (see{" "}
+              <a href="/docs/limits" className="text-sky-400 hover:text-sky-300">
+                Plans &amp; Limits
+              </a>
+              ). We may throttle or suspend accounts that degrade service quality for others.
+            </p>
+            <p>
+              Free Starter trials are for evaluating the product. Trial accounts are subject to
+              additional fair-use controls (including tighter per-minute and daily caps). Trials
+              must not be used for multi-account abuse, production-scale extraction, or patterns
+              that circumvent limits.
             </p>
           </Section>
 
           <Section title="5. Enforcement">
             <p>
-              We may investigate suspected violations and suspend or terminate accounts without
-              refund. We may report illegal activity to authorities where appropriate.
+              We may investigate suspected violations and suspend or terminate accounts — including
+              free trials — without prior notice and without refund. We may cancel a trial and
+              return the account to the Free plan when we detect abuse or fair-use violations. We
+              may report illegal activity to authorities where appropriate.
             </p>
           </Section>
 

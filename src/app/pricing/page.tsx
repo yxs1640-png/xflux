@@ -41,7 +41,12 @@ export default async function PricingPage() {
             {trialLive && (
               <p className="mt-3 text-sm text-sky-300/90">
                 Limited-time: {STARTER_TRIAL_DAYS}-day free Starter trial (card required). Offer may
-                end — one trial per account.
+                end — one trial per account. Trials are for evaluation and subject to fair-use
+                rate limits (see{" "}
+                <Link href="/docs/limits#starter-trial" className="underline hover:text-sky-200">
+                  docs
+                </Link>
+                ).
               </p>
             )}
             {!checkoutEnabled && (

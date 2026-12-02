@@ -8,6 +8,7 @@ import {
   applyApiLimitHeaders,
   enforceApiRequestLimits,
 } from "@/lib/api-limits";
+import { prisma } from "@/lib/db";
 import { logApiCall } from "@/lib/quota";
 
 /** Session-authenticated onboarding test — counts as a real API call. */
@@ -22,7 +23,15 @@ export async function POST() {
   const start = Date.now();
   const endpoint = "/api/v1/users/elonmusk";
 
-  const limits = await enforceApiRequestLimits(userId, planTier);
+  const row = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { subscriptionStatus: true },
+  });
+  const limits = await enforceApiRequestLimits(
+    userId,
+    planTier,
+    row?.subscriptionStatus
+  );
   if (!limits.ok) {
     return limits.response;
   }
