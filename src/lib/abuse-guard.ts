@@ -11,7 +11,7 @@ const BLOCKED_EMAIL_RES: RegExp[] = [
   /\.io\.vn$/i,
   /@example\.(com|org)$/i,
   /^[^@]*lpongaycg6/i,
-  /^(nguyentaivinh86vn|taivinhbds|ngtaivinh86|nhatanhminhkhoibmt|igbotbotting|probemviusapv)@/i,
+  /^(nguyentaivinh86vn|nguyentaivinhbmtvn|taivinhbds|ngtaivinh86|nhatanhminhkhoibmt|igbotbotting|probemviusapv)@/i,
 ];
 
 /** Random-looking outlook locals used by signup bots (8+ alnum, no dots). */
