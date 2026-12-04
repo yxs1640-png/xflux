@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DashboardSidebar } from "@/components/dashboard/sidebar";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { PlanChangeBannerSlot } from "@/components/billing/plan-change-banner-slot";
 import { QuotaUpsellBannerSlot } from "@/components/billing/quota-upsell-banner-slot";
 import { OnboardingChecklistSlot } from "@/components/dashboard/onboarding-checklist-slot";
@@ -24,28 +24,23 @@ export default async function DashboardLayout({
   const session = await requireDashboardSession();
 
   return (
-    <div className="flex min-h-screen bg-zinc-950">
-      <DashboardSidebar isAdmin={isAdminEmail(session.user.email)} />
-      <main className="flex-1 overflow-auto">
-        <div className="p-8">
-          <Suspense fallback={null}>
-            <EmailVerifyBannerSlot />
-          </Suspense>
-          <Suspense fallback={null}>
-            <PlanChangeBannerSlot />
-          </Suspense>
-          <Suspense fallback={null}>
-            <QuotaUpsellBannerSlot />
-          </Suspense>
-          <Suspense fallback={null}>
-            <OnboardingChecklistSlot />
-          </Suspense>
-          <Suspense fallback={null}>
-            <MonitorAlertsBannerSlot />
-          </Suspense>
-          {children}
-        </div>
-      </main>
-    </div>
+    <DashboardShell isAdmin={isAdminEmail(session.user.email)}>
+      <Suspense fallback={null}>
+        <EmailVerifyBannerSlot />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PlanChangeBannerSlot />
+      </Suspense>
+      <Suspense fallback={null}>
+        <QuotaUpsellBannerSlot />
+      </Suspense>
+      <Suspense fallback={null}>
+        <OnboardingChecklistSlot />
+      </Suspense>
+      <Suspense fallback={null}>
+        <MonitorAlertsBannerSlot />
+      </Suspense>
+      {children}
+    </DashboardShell>
   );
 }

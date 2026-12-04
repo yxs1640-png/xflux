@@ -229,14 +229,19 @@ function MonitorWebhookPanel({
               Discord guide
             </Link>
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2">
                 <Input
                   placeholder="https://discord.com/api/webhooks/… or your server"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  className="flex-1 min-w-[200px]"
+                  className="w-full sm:flex-1 sm:min-w-[200px]"
                 />
-                <Button size="sm" onClick={saveWebhook} disabled={saving}>
+                <Button
+                  size="md"
+                  onClick={saveWebhook}
+                  disabled={saving}
+                  className="w-full sm:w-auto min-h-10"
+                >
                   {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}
                 </Button>
                 {monitor.hasWebhook && (
@@ -539,21 +544,24 @@ export default function MonitorsPage() {
               </div>
             </div>
           )}
-          <form onSubmit={createMonitor} className="flex flex-wrap gap-4">
+          <form
+            onSubmit={createMonitor}
+            className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4"
+          >
             <Input
               placeholder="@username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="max-w-xs"
+              className="w-full sm:max-w-xs"
               required
             />
             <Input
               placeholder="Keywords (optional, comma-separated)"
               value={keywords}
               onChange={(e) => setKeywords(e.target.value)}
-              className="max-w-xs"
+              className="w-full sm:max-w-xs"
             />
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} className="w-full sm:w-auto min-h-11">
               <Plus className="h-4 w-4" />
               Add Monitor
             </Button>

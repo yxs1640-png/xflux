@@ -79,12 +79,13 @@ export function ApiKeysClient({ initialKeys }: ApiKeysClientProps) {
             <CardTitle className="text-sky-400">New API Key Created</CardTitle>
             <CardDescription>Copy this key now — it won&apos;t be shown again.</CardDescription>
           </CardHeader>
-          <CardContent className="flex items-center gap-4">
-            <code className="flex-1 rounded-lg bg-zinc-800 p-3 text-sm text-sky-400 break-all">
+          <CardContent className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <code className="flex-1 min-w-0 rounded-lg bg-zinc-800 p-3 text-sm text-sky-400 break-all">
               {createdKey}
             </code>
-            <Button size="sm" onClick={() => copyKey(createdKey)}>
+            <Button size="md" onClick={() => copyKey(createdKey)} className="w-full sm:w-auto min-h-11">
               <Copy className="h-4 w-4" />
+              Copy
             </Button>
           </CardContent>
         </Card>
@@ -94,14 +95,14 @@ export function ApiKeysClient({ initialKeys }: ApiKeysClientProps) {
         <CardHeader>
           <CardTitle>Create New Key</CardTitle>
         </CardHeader>
-        <CardContent className="flex gap-4">
+        <CardContent className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <Input
             placeholder="Key name (e.g. Production)"
             value={newKeyName}
             onChange={(e) => setNewKeyName(e.target.value)}
-            className="max-w-xs"
+            className="w-full sm:max-w-xs"
           />
-          <Button onClick={createKey} disabled={loading}>
+          <Button onClick={createKey} disabled={loading} className="w-full sm:w-auto min-h-11">
             <Plus className="h-4 w-4" />
             Create Key
           </Button>
@@ -120,10 +121,10 @@ export function ApiKeysClient({ initialKeys }: ApiKeysClientProps) {
               {keys.map((key) => (
                 <div
                   key={key.id}
-                  className="flex items-center justify-between rounded-lg border border-zinc-800 p-4"
+                  className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-zinc-800 p-4"
                 >
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-white">{key.name}</span>
                       <Badge variant="sky">{key.keyPrefix}</Badge>
                     </div>
@@ -134,9 +135,10 @@ export function ApiKeysClient({ initialKeys }: ApiKeysClientProps) {
                   </div>
                   <Button
                     variant="ghost"
-                    size="sm"
+                    size="md"
                     onClick={() => revokeKey(key.id)}
-                    className="text-red-400 hover:text-red-300"
+                    className="text-red-400 hover:text-red-300 self-start sm:self-auto min-h-10 min-w-10"
+                    aria-label={`Revoke ${key.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

@@ -201,13 +201,13 @@ export function WelcomeFlow({
   const displayWatch = watchingUsername ?? (hasMonitors ? "your account" : null);
 
   return (
-    <div className="mb-8 rounded-2xl border border-sky-500/25 bg-gradient-to-b from-sky-500/10 to-zinc-950/40 overflow-hidden">
-      <div className="px-6 pt-6 pb-4 border-b border-sky-500/10">
+    <div className="mb-6 sm:mb-8 rounded-2xl border border-sky-500/25 bg-gradient-to-b from-sky-500/10 to-zinc-950/40 overflow-hidden">
+      <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-4 border-b border-sky-500/10">
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/20">
             <Radar className="h-5 w-5 text-sky-400" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="text-xl font-bold text-white sm:text-2xl">{greeting}</h1>
             <p className="mt-1 text-sm text-zinc-400">
               Pick a path:{" "}
@@ -219,11 +219,11 @@ export function WelcomeFlow({
         </div>
       </div>
 
-      <div className="p-6 space-y-5">
+      <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
         {/* Step 1: Create monitor */}
         <section
           className={cn(
-            "rounded-xl border p-5 transition-colors",
+            "rounded-xl border p-4 sm:p-5 transition-colors",
             step1Done
               ? "border-emerald-500/20 bg-emerald-500/5"
               : "border-sky-500/30 bg-zinc-900/50"
@@ -259,21 +259,26 @@ export function WelcomeFlow({
                       </button>
                     ))}
                   </div>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <Input
                       placeholder="@username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="max-w-[200px]"
+                      className="w-full sm:max-w-[200px]"
                       required
                     />
                     <Input
                       placeholder="Keywords (optional)"
                       value={keywords}
                       onChange={(e) => setKeywords(e.target.value)}
-                      className="max-w-[220px]"
+                      className="w-full sm:max-w-[220px]"
                     />
-                    <Button type="submit" disabled={monitorLoading} size="lg">
+                    <Button
+                      type="submit"
+                      disabled={monitorLoading}
+                      size="lg"
+                      className="w-full sm:w-auto min-h-11"
+                    >
                       {monitorLoading ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
@@ -292,7 +297,7 @@ export function WelcomeFlow({
         {/* Step 2: Baseline / first check */}
         <section
           className={cn(
-            "rounded-xl border p-5 transition-colors",
+            "rounded-xl border p-4 sm:p-5 transition-colors",
             step2Done
               ? "border-emerald-500/20 bg-emerald-500/5"
               : step1Done
@@ -324,7 +329,7 @@ export function WelcomeFlow({
         {/* Step 3: API path — available immediately (not gated on monitor) */}
         <section
           className={cn(
-            "rounded-xl border p-5 transition-colors",
+            "rounded-xl border p-4 sm:p-5 transition-colors",
             step3OptionalDone
               ? "border-emerald-500/20 bg-emerald-500/5"
               : "border-zinc-800 bg-zinc-950/40"
@@ -343,12 +348,13 @@ export function WelcomeFlow({
                 monitor. The plaintext key is only shown once at signup.
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-col sm:flex-row flex-wrap gap-2">
                 <Button
-                  size="sm"
+                  size="md"
                   variant="outline"
                   onClick={runTestCall}
                   disabled={testLoading || testSucceeded}
+                  className="w-full sm:w-auto min-h-11"
                 >
                   {testLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -358,7 +364,12 @@ export function WelcomeFlow({
                   {testSucceeded ? "API tested" : "Test API call"}
                 </Button>
                 {apiKey && (
-                  <Button size="sm" variant="outline" onClick={copyKey}>
+                  <Button
+                    size="md"
+                    variant="outline"
+                    onClick={copyKey}
+                    className="w-full sm:w-auto min-h-11"
+                  >
                     {copied ? (
                       <>
                         <Check className="h-4 w-4" />
@@ -373,8 +384,8 @@ export function WelcomeFlow({
                   </Button>
                 )}
                 {!apiKey && (
-                  <Link href="/dashboard/api-keys">
-                    <Button size="sm" variant="ghost">
+                  <Link href="/dashboard/api-keys" className="w-full sm:w-auto">
+                    <Button size="md" variant="ghost" className="w-full min-h-11">
                       API Keys
                     </Button>
                   </Link>
@@ -390,27 +401,27 @@ export function WelcomeFlow({
           </div>
         </section>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
-          <div className="flex flex-wrap gap-3">
-            <Link href="/docs/monitors">
-              <Button size="sm" variant="outline">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2">
+            <Link href="/docs/monitors" className="flex-1 sm:flex-none">
+              <Button size="md" variant="outline" className="w-full min-h-11">
                 Monitor docs
               </Button>
             </Link>
-            <Link href="/docs/quickstart">
-              <Button size="sm" variant="ghost">
+            <Link href="/docs/quickstart" className="flex-1 sm:flex-none">
+              <Button size="md" variant="ghost" className="w-full min-h-11">
                 <Sparkles className="h-4 w-4" />
                 API quickstart
               </Button>
             </Link>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-2">
             {!step1Done && (
-              <Button size="sm" variant="ghost" onClick={finishWelcome}>
+              <Button size="md" variant="ghost" onClick={finishWelcome} className="min-h-11">
                 Skip for now
               </Button>
             )}
-            <Button size="sm" onClick={finishWelcome}>
+            <Button size="md" onClick={finishWelcome} className="min-h-11 w-full sm:w-auto">
               {step1Done || testSucceeded ? "Go to dashboard" : "Continue to dashboard"}
               <ArrowRight className="h-4 w-4" />
             </Button>

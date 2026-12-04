@@ -12,11 +12,13 @@ export function MonitorAlertsNavItem({
   label,
   icon: Icon,
   active,
+  onNavigate,
 }: {
   href: string;
   label: string;
   icon: typeof Radar;
   active: boolean;
+  onNavigate?: () => void;
 }) {
   const pathname = usePathname();
   const [unreadCount, setUnreadCount] = useState(0);
@@ -51,8 +53,9 @@ export function MonitorAlertsNavItem({
   return (
     <Link
       href={href}
+      onClick={onNavigate}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
+        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors min-h-10",
         active
           ? "bg-sky-500/10 text-sky-400"
           : "text-zinc-400 hover:bg-zinc-800/50 hover:text-white"

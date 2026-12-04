@@ -374,13 +374,19 @@ export function OnboardingChecklist({
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-                <Link href="/dashboard/monitors">
-                  <Button size="lg">
+                <Link href="/dashboard/monitors" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full min-h-11">
                     <ArrowRight className="h-4 w-4" />
                     Add a monitor
                   </Button>
                 </Link>
-                <Button size="lg" variant="outline" onClick={runTestCall} disabled={testLoading}>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={runTestCall}
+                  disabled={testLoading}
+                  className="w-full sm:w-auto min-h-11"
+                >
                   {testLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
