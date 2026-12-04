@@ -41,16 +41,11 @@ export function LongTailLandingPage({ page }: { page: LongTailLanding }) {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link href={`/register?src=${page.registerSrc}`}>
-                <Button size="lg">Start free</Button>
+                <Button size="lg">Start free — no card</Button>
               </Link>
-              <Link href="/docs/webhooks">
+              <Link href="/pricing">
                 <Button variant="outline" size="lg">
-                  Webhook docs
-                </Button>
-              </Link>
-              <Link href="/twitter-webhook">
-                <Button variant="outline" size="lg">
-                  Webhook overview
+                  Live Discord/Slack alerts
                 </Button>
               </Link>
             </div>
@@ -171,16 +166,16 @@ export function LongTailLandingPage({ page }: { page: LongTailLanding }) {
           <section className="rounded-xl border border-zinc-800 bg-zinc-900/30 p-8 text-center">
             <h2 className="text-xl font-bold text-white mb-2">Start on Free</h2>
             <p className="text-zinc-400 text-sm mb-6 max-w-lg mx-auto">
-              Free: 1,000 API calls/month and 1 monitor with Dashboard hits. Live webhook delivery
-              starts on Starter ($19/mo).
+              Free: 1,000 API calls/month and 1 monitor with Dashboard hits. When you need them to
+              post → Discord/Slack fires, upgrade to Starter ($19/mo).
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link href={`/register?src=${page.registerSrc}_cta`}>
-                <Button size="lg">Create account</Button>
+                <Button size="lg">Create free account</Button>
               </Link>
               <Link href="/pricing">
                 <Button variant="outline" size="lg">
-                  Pricing
+                  Compare Starter alerts
                 </Button>
               </Link>
             </div>

@@ -26,6 +26,8 @@ export const AnalyticsEvents = {
   MONITOR_CHECKED: "monitor_checked",
   WEBHOOK_CONFIGURED: "webhook_configured",
   WEBHOOK_TESTED: "webhook_tested",
+  /** First meaningful product use (monitor or API test) — Ads primary conversion */
+  ACTIVATION_COMPLETED: "activation_completed",
 } as const;
 
 export type AnalyticsEventName = (typeof AnalyticsEvents)[keyof typeof AnalyticsEvents];

@@ -22,6 +22,10 @@ import {
   ONBOARDING_UPDATE_EVENT,
   readOnboardingClientState,
 } from "@/lib/onboarding-client";
+import { fireGoogleAdsActivationConversion } from "@/components/analytics/google-ads-conversion";
+import { AnalyticsEvents } from "@/lib/analytics/events";
+import { trackClientEvent } from "@/lib/analytics/client";
+import { useSession } from "next-auth/react";
 
 type StepId = "api_call" | "key" | "monitor" | "usage";
 
@@ -140,6 +144,7 @@ export function OnboardingChecklist({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
   const rootRef = useRef<HTMLDivElement>(null);
   const [clientState, setClientState] = useState(readOnboardingClientState);
   const [expanded, setExpanded] = useState(true);
@@ -199,6 +204,9 @@ export function OnboardingChecklist({
       }
       setTestResponse(JSON.stringify(json, null, 2));
       setTestSucceeded(true);
+      if (fireGoogleAdsActivationConversion({ email: session?.user?.email, via: "api_test" })) {
+        trackClientEvent(AnalyticsEvents.ACTIVATION_COMPLETED, { via: "api_test" });
+      }
       router.refresh();
     } catch {
       setTestError("Network error — try again");

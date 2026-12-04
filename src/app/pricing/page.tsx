@@ -19,8 +19,8 @@ const trialLive = isStarterTrialOfferActive();
 export const metadata = pageMetadata({
   title: "Pricing",
   description: trialLive
-    ? `Transparent X/Twitter API and monitor pricing. Free tier with 1,000 calls/month. Limited-time: ${STARTER_TRIAL_DAYS}-day free Starter trial (then $19/mo) for webhooks, faster polling, and higher quotas.`
-    : "Transparent X/Twitter API and monitor pricing. Free tier with 1,000 calls/month. Paid plans from $19/mo with webhooks, faster polling, and higher quotas.",
+    ? `Transparent X/Twitter API and monitor pricing. Free: 1,000 calls/month + 1 monitor. Limited-time ${STARTER_TRIAL_DAYS}-day Starter trial (then $19/mo) for Discord/Slack alerts, more accounts, and faster checks.`
+    : "Transparent X/Twitter API and monitor pricing. Free: 1,000 calls/month + 1 monitor. Starter from $19/mo for Discord/Slack alerts, more accounts, and faster checks.",
   path: "/pricing",
 });
 
@@ -40,9 +40,9 @@ export default async function PricingPage() {
             <p className="mt-4 text-zinc-400 max-w-xl mx-auto">{t("subtitle")}</p>
             {trialLive && (
               <p className="mt-3 text-sm text-sky-300/90">
-                Limited-time: {STARTER_TRIAL_DAYS}-day free Starter trial (card required). Offer may
-                end — one trial per account. Trials are for evaluation and subject to fair-use
-                rate limits (see{" "}
+                Limited-time: {STARTER_TRIAL_DAYS}-day Starter trial for live Discord/Slack alerts
+                (card required). Start Free first, activate with a monitor or API test, then unlock
+                the trial — one per account. Fair-use limits apply (see{" "}
                 <Link href="/docs/limits#starter-trial" className="underline hover:text-sky-200">
                   docs
                 </Link>

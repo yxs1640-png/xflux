@@ -135,14 +135,19 @@ export default function LimitsDocsPage() {
           <DocHeading id="starter-trial">Starter trial fair use</DocHeading>
           <p className="text-zinc-400 text-sm mb-4">
             The limited-time {STARTER_TRIAL_DAYS}-day Starter trial (card required; one per account)
-            is for evaluating XFlux. Trials share Starter monthly quota and monitor entitlements,
-            but have extra fair-use controls. See also our{" "}
+            is for evaluating live alerts and higher limits. You must activate Free first (create a
+            monitor or run a test API call) before checkout offers the trial. Trials share Starter
+            entitlements with extra fair-use controls. See also our{" "}
             <Link href="/acceptable-use" className="text-sky-400 hover:underline">
               Acceptable Use Policy
             </Link>
             .
           </p>
           <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm mb-4">
+            <li>
+              Activation required: at least one monitor or one successful API call on Free before
+              the Starter trial is available at checkout
+            </li>
             <li>
               Trial per-minute limit:{" "}
               <code className="text-zinc-300">{STARTER_TRIAL_RATE_LIMIT_PER_MINUTE}</code>{" "}

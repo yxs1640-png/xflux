@@ -11,10 +11,10 @@ export const STARTER_TRIAL_OFFER_ACTIVE = true;
 export const STARTER_TRIAL_DAYS = 30;
 
 export const STARTER_TRIAL_CTA = "Start free Starter trial";
-export const STARTER_PLAN_CTA = "Start Starter";
+export const STARTER_PLAN_CTA = "Unlock live alerts";
 
 /** Shown on pricing cards while the offer is live. */
-export const STARTER_TRIAL_FEATURE_LINE = `Limited-time: ${STARTER_TRIAL_DAYS}-day free trial (card required)`;
+export const STARTER_TRIAL_FEATURE_LINE = `Limited-time: ${STARTER_TRIAL_DAYS}-day trial for live Discord/Slack (card required)`;
 
 /**
  * Whether new Checkouts may attach a Starter trial.

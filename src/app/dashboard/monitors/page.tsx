@@ -23,8 +23,10 @@ import {
 } from "lucide-react";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 import { trackClientEvent } from "@/lib/analytics/client";
+import { fireGoogleAdsActivationConversion } from "@/components/analytics/google-ads-conversion";
 import { parseMonitorPrefillParams } from "@/lib/signals/monitor-cta";
 import { starterPlanCta } from "@/lib/starter-trial-offer";
+import { useSession } from "next-auth/react";
 
 const starterUpgradeCta = starterPlanCta();
 
@@ -199,8 +201,8 @@ function MonitorWebhookPanel({
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-3 space-y-2">
               <p className="text-sm text-amber-100/90">
                 {monitor.hasWebhook
-                  ? "URL saved — test pings work. Real tweet matches stay in Dashboard only until you upgrade."
-                  : "Free can save a URL and send test pings. Live hit delivery starts on Starter."}
+                  ? "URL saved — tests work. Live Discord/Slack posts need Starter so alerts fire when they tweet."
+                  : "Free: save a URL and send test pings. Starter: they post → Discord/Slack fires automatically."}
               </p>
               <p className="text-xs text-zinc-500">
                 Discord Incoming Webhook,{" "}
@@ -319,6 +321,7 @@ function MonitorWebhookPanel({
 
 export default function MonitorsPage() {
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
   const [planTier, setPlanTier] = useState<PlanTier>("FREE");
   const canDeliverWebhooks = planTier !== "FREE";
   const [monitors, setMonitors] = useState<Monitor[]>([]);
@@ -378,9 +381,17 @@ export default function MonitorsPage() {
         check_interval: data.monitor?.checkInterval,
         via: suggestedAccounts.length > 0 ? "signals_prefill" : undefined,
       });
+      if (fireGoogleAdsActivationConversion({ email: session?.user?.email, via: "monitor" })) {
+        trackClientEvent(AnalyticsEvents.ACTIVATION_COMPLETED, { via: "monitor" });
+      }
     } else {
       const data = await res.json();
-      alert(data.error || "Failed to create monitor");
+      const msg = typeof data.error === "string" ? data.error : "Failed to create monitor";
+      if (res.status === 403 && /limit/i.test(msg)) {
+        alert(`${msg}\n\nStarter unlocks more monitors + live Discord/Slack delivery.`);
+        return;
+      }
+      alert(msg);
     }
   }
 
@@ -422,7 +433,7 @@ export default function MonitorsPage() {
         alert(
           canDeliverWebhooks
             ? `Found ${r.newHits} new tweet(s).`
-            : `Found ${r.newHits} new tweet(s) in Dashboard.\n\nLive webhook delivery needs Starter ($19/mo) — Free only sends Test pings.`
+            : `Found ${r.newHits} new tweet(s) in Dashboard.\n\nWant Discord/Slack the moment they post? Starter unlocks live webhook delivery.`
         );
       } else {
         alert("Check complete. No new tweets since last check.");
@@ -454,8 +465,8 @@ export default function MonitorsPage() {
           <div className="min-w-0 flex items-start gap-2">
             <Zap className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
             <p className="text-sm text-zinc-200">
-              Webhook URL saved — <strong className="text-white">tests work</strong>, but live
-              hits won&apos;t POST until you upgrade. Hits still show in Dashboard.
+              Webhook URL saved — <strong className="text-white">tests work</strong>. Live
+              Discord/Slack delivery needs Starter; hits still show in Dashboard on Free.
             </p>
           </div>
           <Link href="/dashboard/billing" className="shrink-0">
@@ -511,6 +522,21 @@ export default function MonitorsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {planTier === "FREE" && monitors.length >= 1 ? (
+            <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-3">
+              <p className="text-sm text-zinc-200">
+                Free includes <strong className="text-white">1 monitor</strong>. Need a second
+                account, faster checks, or live Discord/Slack? Upgrade to Starter.
+              </p>
+              <Link href="/dashboard/billing" className="inline-block mt-2">
+                <Button size="sm">
+                  <Zap className="h-3.5 w-3.5" />
+                  {starterUpgradeCta}
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <>
           {suggestedAccounts.length > 0 && (
             <div className="mb-4">
               <p className="text-xs text-zinc-500 mb-2">
@@ -566,6 +592,8 @@ export default function MonitorsPage() {
               Add Monitor
             </Button>
           </form>
+            </>
+          )}
         </CardContent>
       </Card>
 

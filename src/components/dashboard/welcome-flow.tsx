@@ -21,6 +21,8 @@ import { LEGAL } from "@/lib/legal-config";
 import { markOnboardingKeySaved } from "@/lib/onboarding-client";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 import { trackClientEvent } from "@/lib/analytics/client";
+import { fireGoogleAdsActivationConversion } from "@/components/analytics/google-ads-conversion";
+import { useSession } from "next-auth/react";
 
 const STORAGE_KEY = "xflux_welcome_api_key";
 
@@ -41,6 +43,7 @@ export function WelcomeFlow({
 }: WelcomeFlowProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
   const isWelcome = searchParams.get("welcome") === "1";
 
   const [apiKey, setApiKey] = useState<string | null>(null);
@@ -122,6 +125,9 @@ export function WelcomeFlow({
         check_interval: data.monitor?.checkInterval,
         via: "welcome_flow",
       });
+      if (fireGoogleAdsActivationConversion({ email: session?.user?.email, via: "monitor" })) {
+        trackClientEvent(AnalyticsEvents.ACTIVATION_COMPLETED, { via: "monitor" });
+      }
 
       const monitorId = data.monitor?.id as string | undefined;
       if (monitorId) {
@@ -174,6 +180,9 @@ export function WelcomeFlow({
         return;
       }
       setTestSucceeded(true);
+      if (fireGoogleAdsActivationConversion({ email: session?.user?.email, via: "api_test" })) {
+        trackClientEvent(AnalyticsEvents.ACTIVATION_COMPLETED, { via: "api_test" });
+      }
       router.refresh();
     } catch {
       setTestError("Network error — try again");

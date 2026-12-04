@@ -98,6 +98,15 @@ export function PlanSelector({
     const data = await res.json();
 
     if (!res.ok) {
+      if (data.code === "ACTIVATION_REQUIRED") {
+        setMessage({
+          type: "error",
+          text:
+            data.error ||
+            "Create a monitor or run a test API call first, then start the Starter trial.",
+        });
+        return;
+      }
       setMessage({ type: "error", text: data.error || "Checkout failed" });
       return;
     }

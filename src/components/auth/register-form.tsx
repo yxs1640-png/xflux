@@ -13,7 +13,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { UserSourceSelect } from "@/components/user-source-select";
 import { isValidUserSource } from "@/lib/user-source-config";
 import { identifyClient } from "@/lib/analytics/client";
-import { fireGoogleAdsSignupConversion } from "@/components/analytics/google-ads-conversion";
 import { RegisterProductPanel } from "@/components/auth/register-product-panel";
 import { getGoogleAdsId } from "@/lib/google-ads-config";
 import {
@@ -113,7 +112,7 @@ export function RegisterForm() {
       return;
     }
 
-    fireGoogleAdsSignupConversion({ email: data.email });
+    // Google Ads primary conversion fires on activation (monitor / API test), not register.
     const next = searchParams.get("next");
     window.location.href = isSafeMonitorNext(next) ? next : "/dashboard?welcome=1";
   }

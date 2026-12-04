@@ -15,6 +15,8 @@ declare global {
 }
 
 const PURCHASE_DEDUPE_PREFIX = "xflux_gads_purchase:";
+/** One activation conversion per browser — reuse the Ads “sign-up” conversion label. */
+const ACTIVATION_DEDUPE_KEY = "xflux_gads_activation";
 
 function hasGtmDebugParam(): boolean {
   if (typeof window === "undefined") return false;
@@ -43,14 +45,47 @@ function fireConversion(
   });
 }
 
-type SignupConversionInput = {
+type ActivationConversionInput = {
   email?: string | null;
+  /** monitor | api_test — for future reporting only (not sent to Ads) */
+  via?: string;
 };
 
-/** Fire Google Ads sign-up conversion (beacon survives page navigation). */
-export function fireGoogleAdsSignupConversion(input?: SignupConversionInput): void {
+/**
+ * Fire the primary Google Ads conversion on product activation
+ * (first monitor created or first successful onboarding API test).
+ * Uses NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL — same action formerly fired on register.
+ */
+export function fireGoogleAdsActivationConversion(
+  input?: ActivationConversionInput
+): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (localStorage.getItem(ACTIVATION_DEDUPE_KEY) === "1") return false;
+  } catch {
+    // private mode — still attempt fire without durable dedupe
+  }
+
+  const sendTo = getGoogleAdsSignupConversionSendTo();
+  if (!sendTo) return false;
+
+  try {
+    localStorage.setItem(ACTIVATION_DEDUPE_KEY, "1");
+  } catch {
+    // ignore
+  }
+
   setEnhancedConversionUserData(input?.email);
-  fireConversion(getGoogleAdsSignupConversionSendTo());
+  fireConversion(sendTo);
+  return true;
+}
+
+/**
+ * @deprecated No-op. Primary Ads conversion now fires on activation
+ * via {@link fireGoogleAdsActivationConversion}. Kept so old imports don’t break builds.
+ */
+export function fireGoogleAdsSignupConversion(_input?: ActivationConversionInput): void {
+  // Intentionally empty — do not fire on register.
 }
 
 type PurchaseConversionInput = {

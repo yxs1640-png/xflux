@@ -244,7 +244,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const user = await prisma.user.findUnique({ where: { id: session.user.id } });
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      include: { monitorTasks: { where: { isActive: true }, select: { id: true } } },
+    });
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
@@ -286,7 +289,27 @@ export async function POST(request: NextRequest) {
         planTier: user.planTier,
         subscriptionStatus: user.subscriptionStatus,
         starterTrialUsedAt: user.starterTrialUsedAt,
+        quotaUsed: user.quotaUsed,
+        monitorCount: user.monitorTasks.length,
       });
+
+    if (
+      planId === "BASIC" &&
+      !offerStarterTrial &&
+      !user.starterTrialUsedAt &&
+      user.planTier === "FREE" &&
+      user.quotaUsed <= 0 &&
+      user.monitorTasks.length === 0
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Try the product first — create a monitor or run a test API call, then start the Starter trial.",
+          code: "ACTIVATION_REQUIRED",
+        },
+        { status: 400 }
+      );
+    }
 
     const checkout = await stripe.checkout.sessions.create({
       customer: customerId,

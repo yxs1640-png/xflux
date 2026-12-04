@@ -33,7 +33,20 @@ export default async function BillingPage() {
   const cancelScheduled = isCancelAtPeriodEnd(user);
   const subscriptionBadge = getSubscriptionBadgeDisplay(user);
   const billingPeriod = getBillingPeriodDisplay(user);
-  const starterTrialEligible = isStarterTrialEligible(user);
+  const monitorCount = user.monitorTasks.length;
+  const starterTrialEligible = isStarterTrialEligible({
+    planTier: user.planTier,
+    subscriptionStatus: user.subscriptionStatus,
+    starterTrialUsedAt: user.starterTrialUsedAt,
+    quotaUsed: user.quotaUsed,
+    monitorCount,
+  });
+  const needsActivationForTrial =
+    user.planTier === "FREE" &&
+    !user.starterTrialUsedAt &&
+    user.quotaUsed <= 0 &&
+    monitorCount === 0 &&
+    stripeEnabled;
 
   return (
     <div>
@@ -45,19 +58,35 @@ export default async function BillingPage() {
 
       {!checkoutEnabled && <BillingComingSoonBanner />}
 
-      <BillingActivationHint quotaUsed={user.quotaUsed} />
+      <BillingActivationHint quotaUsed={user.quotaUsed} monitorCount={monitorCount} />
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white">Billing & Plans</h1>
-        <p className="text-zinc-400">Manage your subscription and upgrade your plan</p>
+        <p className="text-zinc-400">
+          Free gets you started. Starter is for live Discord/Slack alerts, more accounts, and faster
+          checks.
+        </p>
       </div>
+
+      {needsActivationForTrial && (
+        <div className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-50/90">
+          <p className="font-medium text-white">Activate before the Starter trial</p>
+          <p className="mt-0.5">
+            Create a monitor or run a free API test first — then you can start the{" "}
+            {STARTER_TRIAL_DAYS}-day trial. Keeps trials for people who actually try the product.
+          </p>
+          <a href="/dashboard" className="mt-2 inline-block text-sky-400 hover:text-sky-300">
+            Go to Getting started →
+          </a>
+        </div>
+      )}
 
       {starterTrialEligible && stripeEnabled && (
         <div className="mb-6 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-100">
           <p className="font-medium text-white">Limited-time: {STARTER_TRIAL_DAYS}-day free Starter trial</p>
           <p className="mt-0.5 text-sky-100/90">
-            Card required at checkout. You won&apos;t be charged until the trial ends — cancel anytime
-            in Manage billing. One trial per account; this offer may end later.
+            Unlock live Discord/Slack delivery and up to 3 monitors. Card required; you won&apos;t be
+            charged until the trial ends — cancel anytime. One trial per account.
           </p>
         </div>
       )}
