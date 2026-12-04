@@ -153,11 +153,12 @@ export default async function DashboardPage() {
               <div className="py-6 text-center space-y-3">
                 <p className="text-sm text-zinc-500">No API calls yet.</p>
                 <p className="text-xs text-zinc-600">
-                  Follow the{" "}
+                  Use <span className="text-zinc-400">Getting started → Run test API call</span>, or
+                  see the{" "}
                   <Link href="/docs/quickstart" className="text-sky-400 hover:text-sky-300">
-                    quickstart guide
-                  </Link>{" "}
-                  to make your first request.
+                    quickstart
+                  </Link>
+                  .
                 </p>
               </div>
             ) : (
@@ -196,10 +197,14 @@ export default async function DashboardPage() {
           <CardContent>
             {recentHits.length === 0 ? (
               <div className="py-6 text-center space-y-3">
-                <p className="text-sm text-zinc-500">No monitor hits yet.</p>
+                <p className="text-sm text-zinc-500">
+                  {hasMonitors
+                    ? "No new tweets detected yet — checks run on your plan schedule."
+                    : "No monitors yet — watch an @account to see hits here."}
+                </p>
                 <Link href="/dashboard/monitors">
                   <span className="text-sm text-sky-400 hover:text-sky-300">
-                    Add a monitor →
+                    {hasMonitors ? "Open monitors →" : "Add a monitor →"}
                   </span>
                 </Link>
               </div>

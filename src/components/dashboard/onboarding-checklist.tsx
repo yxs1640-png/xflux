@@ -212,6 +212,41 @@ export function OnboardingChecklist({
   if (isWelcomeRedirect && !hasMonitors) return null;
 
   if (clientState.dismissed) {
+    if (!hasMonitors && !hasApiCalls && isRecentSignup) {
+      return (
+        <div
+          id="onboarding-checklist"
+          ref={rootRef}
+          className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/5 px-5 py-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="font-medium text-white">Still exploring?</p>
+              <p className="text-sm text-zinc-400 mt-1">
+                Watch an @account or run a free API test — both take under a minute.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link href="/dashboard/monitors">
+                <Button>
+                  <ArrowRight className="h-4 w-4" />
+                  Add a monitor
+                </Button>
+              </Link>
+              <Button variant="outline" onClick={runTestCall} disabled={testLoading}>
+                {testLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" />
+                )}
+                Test API
+              </Button>
+            </div>
+          </div>
+          {testError && <p className="text-xs text-amber-400 mt-2">{testError}</p>}
+        </div>
+      );
+    }
     if (!hasMonitors && isRecentSignup) {
       return (
         <div
@@ -304,7 +339,7 @@ export function OnboardingChecklist({
         <div>
           <p className="font-medium text-white">Getting started</p>
           <p className="text-sm text-zinc-400 mt-0.5">
-            {completedCount} of {STEPS.length} complete — start with a monitor
+            {completedCount} of {STEPS.length} complete — monitor or API, then save your key
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -316,26 +351,56 @@ export function OnboardingChecklist({
           >
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
-          {hasMonitors && (
-            <button
-              type="button"
-              onClick={() => markOnboardingDismissed()}
-              className="text-zinc-500 hover:text-zinc-300 p-1"
-              aria-label="Hide checklist"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => markOnboardingDismissed()}
+            className="text-zinc-500 hover:text-zinc-300 p-1"
+            aria-label="Hide checklist"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       </div>
 
       {expanded && (
         <>
-          {!hasMonitors && (
+          {!hasMonitors && !hasApiCalls && (
+            <div className="mx-5 mt-4 rounded-lg border border-sky-500/40 bg-sky-500/10 p-4 space-y-4">
+              <div>
+                <p className="font-medium text-white">Get value in under a minute</p>
+                <p className="text-sm text-zinc-400 mt-1">
+                  Most people start with a monitor. Developers can hit the API first — either path
+                  counts.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <Link href="/dashboard/monitors">
+                  <Button size="lg">
+                    <ArrowRight className="h-4 w-4" />
+                    Add a monitor
+                  </Button>
+                </Link>
+                <Button size="lg" variant="outline" onClick={runTestCall} disabled={testLoading}>
+                  {testLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4" />
+                  )}
+                  Run test API call
+                </Button>
+              </div>
+              {testError && <p className="text-xs text-amber-400">{testError}</p>}
+              {testSucceeded && (
+                <p className="text-sm text-emerald-400">You&apos;re live — copy a key from API Keys.</p>
+              )}
+            </div>
+          )}
+
+          {!hasMonitors && hasApiCalls && (
             <div className="mx-5 mt-4 rounded-lg border border-sky-500/40 bg-sky-500/10 p-4">
-              <p className="font-medium text-white">Watch your first account</p>
+              <p className="font-medium text-white">Add a monitor next</p>
               <p className="text-sm text-zinc-400 mt-1">
-                Monitors poll @handles for new tweets — the fastest way to get value from XFlux.
+                Watch an @account — we poll for new tweets on your schedule.
               </p>
               <Link href="/dashboard/monitors" className="inline-block mt-3">
                 <Button size="lg">

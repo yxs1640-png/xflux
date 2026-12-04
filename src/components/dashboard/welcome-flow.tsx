@@ -210,9 +210,10 @@ export function WelcomeFlow({
           <div>
             <h1 className="text-xl font-bold text-white sm:text-2xl">{greeting}</h1>
             <p className="mt-1 text-sm text-zinc-400">
-              Most people start by <strong className="text-zinc-200">watching an account</strong>{" "}
-              — get notified when they post. Free plan includes{" "}
-              <strong className="text-zinc-200">1 monitor</strong> and 1,000 API calls/month.
+              Pick a path:{" "}
+              <strong className="text-zinc-200">watch an @account</strong> (recommended) or{" "}
+              <strong className="text-zinc-200">try the API</strong> in one click. Free includes{" "}
+              <strong className="text-zinc-200">1 monitor</strong> + 1,000 API calls/month.
             </p>
           </div>
         </div>
@@ -320,15 +321,13 @@ export function WelcomeFlow({
           </div>
         </section>
 
-        {/* Step 3: API key (developers) — optional */}
+        {/* Step 3: API path — available immediately (not gated on monitor) */}
         <section
           className={cn(
             "rounded-xl border p-5 transition-colors",
             step3OptionalDone
               ? "border-emerald-500/20 bg-emerald-500/5"
-              : step1Done
-                ? "border-zinc-800 bg-zinc-950/40"
-                : "border-zinc-800/60 bg-zinc-950/40 opacity-60"
+              : "border-zinc-800 bg-zinc-950/40"
           )}
         >
           <div className="flex items-start gap-3">
@@ -336,54 +335,53 @@ export function WelcomeFlow({
             <div className="min-w-0 flex-1">
               <p className="font-medium text-white flex items-center gap-2">
                 <Key className="h-4 w-4 text-zinc-500" />
-                Building with the API?{" "}
+                Prefer the REST API?{" "}
                 <span className="text-xs font-normal text-zinc-500">(optional)</span>
               </p>
               <p className="mt-1 text-sm text-zinc-400">
-                Copy your API key or run a quick profile lookup — skip if you only need monitors.
+                Run a one-click lookup or copy your key — you can do this before or after creating a
+                monitor. The plaintext key is only shown once at signup.
               </p>
 
-              {step1Done && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={runTestCall}
-                    disabled={testLoading || testSucceeded}
-                  >
-                    {testLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={runTestCall}
+                  disabled={testLoading || testSucceeded}
+                >
+                  {testLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Terminal className="h-4 w-4" />
+                  )}
+                  {testSucceeded ? "API tested" : "Test API call"}
+                </Button>
+                {apiKey && (
+                  <Button size="sm" variant="outline" onClick={copyKey}>
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        Copied
+                      </>
                     ) : (
-                      <Terminal className="h-4 w-4" />
+                      <>
+                        <Copy className="h-4 w-4" />
+                        Copy API key
+                      </>
                     )}
-                    {testSucceeded ? "API tested" : "Test API call"}
                   </Button>
-                  {apiKey && (
-                    <Button size="sm" variant="outline" onClick={copyKey}>
-                      {copied ? (
-                        <>
-                          <Check className="h-4 w-4" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-4 w-4" />
-                          Copy API key
-                        </>
-                      )}
+                )}
+                {!apiKey && (
+                  <Link href="/dashboard/api-keys">
+                    <Button size="sm" variant="ghost">
+                      API Keys
                     </Button>
-                  )}
-                  {!apiKey && (
-                    <Link href="/dashboard/api-keys">
-                      <Button size="sm" variant="ghost">
-                        API Keys
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              )}
+                  </Link>
+                )}
+              </div>
               {testError && <p className="mt-2 text-xs text-amber-400">{testError}</p>}
-              {apiKey && curlExample && testSucceeded && (
+              {apiKey && curlExample && (testSucceeded || copied) && (
                 <pre className="mt-3 rounded-lg bg-zinc-950 border border-zinc-800 p-3 text-xs text-sky-400 overflow-x-auto whitespace-pre-wrap">
                   {curlExample}
                 </pre>
@@ -399,22 +397,24 @@ export function WelcomeFlow({
                 Monitor docs
               </Button>
             </Link>
-            <Link href="/dashboard/monitors">
+            <Link href="/docs/quickstart">
               <Button size="sm" variant="ghost">
                 <Sparkles className="h-4 w-4" />
-                All monitors
+                API quickstart
               </Button>
             </Link>
           </div>
-          <Button
-            size="sm"
-            onClick={finishWelcome}
-            disabled={!step1Done}
-            title={!step1Done ? "Create a monitor first" : undefined}
-          >
-            Go to dashboard
-            <ArrowRight className="h-4 w-4" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {!step1Done && (
+              <Button size="sm" variant="ghost" onClick={finishWelcome}>
+                Skip for now
+              </Button>
+            )}
+            <Button size="sm" onClick={finishWelcome}>
+              {step1Done || testSucceeded ? "Go to dashboard" : "Continue to dashboard"}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </div>
     </div>

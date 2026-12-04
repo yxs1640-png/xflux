@@ -26,7 +26,10 @@ export function WelcomeDashboardShell({
     if (!isWelcomeParam) setWelcomeDismissed(false);
   }, [isWelcomeParam]);
 
-  const showWelcome = isWelcomeParam && !welcomeDismissed && !hasMonitors;
+  // Full-bleed welcome only until they activate (monitor or API) or dismiss.
+  const needsActivation = !hasMonitors && !hasApiCalls;
+  const showWelcomeOverlay =
+    isWelcomeParam && !welcomeDismissed && needsActivation;
 
   return (
     <>
@@ -38,7 +41,7 @@ export function WelcomeDashboardShell({
           onFinish={() => setWelcomeDismissed(true)}
         />
       )}
-      {showWelcome ? null : children}
+      {showWelcomeOverlay ? null : children}
     </>
   );
 }

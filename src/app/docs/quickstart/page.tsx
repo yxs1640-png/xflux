@@ -15,7 +15,8 @@ export default function QuickstartPage() {
     <>
       <h1 className="text-4xl font-bold text-white mb-4">Quickstart</h1>
       <p className="text-zinc-400 mb-8">
-        Get from zero to your first API response in a few minutes.
+        Two ways to get value fast: watch an account with a monitor, or call the REST API. Pick
+        whichever matches your use case.
       </p>
 
       <DocHeading id="register">1. Create an account</DocHeading>
@@ -23,20 +24,36 @@ export default function QuickstartPage() {
         <Link href="/register" className="text-sky-400 hover:underline">
           Register
         </Link>{" "}
-        for a free account. No credit card required on the Free plan. A default API key is created
-        automatically — you&apos;ll see it once on the Dashboard after signup.
+        for a free account. No credit card required. A default API key is created automatically —
+        you&apos;ll see the plaintext key once on the Dashboard welcome screen after signup.
       </p>
 
-      <DocHeading id="first-call">2. Make your first API call</DocHeading>
+      <DocHeading id="monitor">2. Watch an account (recommended)</DocHeading>
       <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-        After signup you&apos;ll land on a welcome screen — click{" "}
-        <strong className="text-white">Run test call</strong> to look up @elonmusk (no curl needed).
-        Or use curl with your key:
+        After signup, the welcome screen asks who to watch. Enter{" "}
+        <code className="text-zinc-300">@username</code> (or pick a suggestion) and click{" "}
+        <strong className="text-white">Start watching</strong>. We baseline existing tweets so you
+        only get alerted on new posts. Free includes 1 monitor.
+      </p>
+      <Callout variant="info">
+        Prefer coding first? Skip the monitor and use{" "}
+        <strong className="text-white">Test API call</strong> on the same welcome screen — or open{" "}
+        <Link href="/dashboard" className="text-sky-400 hover:underline">
+          Dashboard
+        </Link>{" "}
+        later and run it from Getting started.
+      </Callout>
+
+      <DocHeading id="first-call">3. Make your first API call</DocHeading>
+      <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+        On the welcome screen or Getting started checklist, click{" "}
+        <strong className="text-white">Test API call</strong> to look up @elonmusk (uses 1 Free
+        quota call). Or use curl with your key:
       </p>
       <CodeBlock>{`curl -X GET "${DOC_BASE_URL}/users/elonmusk" \\
   -H "Authorization: Bearer xflux_YOUR_KEY"`}</CodeBlock>
 
-      <DocHeading id="api-key">3. Save your API key</DocHeading>
+      <DocHeading id="api-key">4. Save your API key</DocHeading>
       <p className="text-zinc-400 text-sm leading-relaxed mb-4">
         Copy the key from the welcome screen right after signup — it won&apos;t be shown again. Keys
         are prefixed with <code className="text-zinc-300">xflux_</code>. Need a new one? Dashboard →
@@ -46,13 +63,6 @@ export default function QuickstartPage() {
         Registration creates a <strong>Default</strong> API key automatically. You do not need to
         create one manually before your first call.
       </Callout>
-
-      <DocHeading id="monitor">4. (Optional) Add a monitor</DocHeading>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-        In Dashboard → Monitors, add <code className="text-zinc-300">@username</code>. Click{" "}
-        <strong className="text-white">Check now</strong> to run the first poll (baseline only).
-        New tweets after that appear as hits.
-      </p>
 
       <DocHeading id="next">Next steps</DocHeading>
       <ul className="list-disc list-inside space-y-2 text-zinc-400 text-sm">
