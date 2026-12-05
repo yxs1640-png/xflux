@@ -85,6 +85,7 @@ export function CustomSignalsHub({
       id: string;
       proposedSlug: string;
       title: string;
+      description: string;
       user: { email: string };
       watchAccounts: string[];
     }>
@@ -463,6 +464,11 @@ export function CustomSignalsHub({
                     <p className="text-sm text-zinc-500">
                       /signals/{s.proposedSlug} · {s.user.email}
                     </p>
+                    {s.description ? (
+                      <p className="text-sm text-zinc-400 mt-2 whitespace-pre-wrap break-words">
+                        {s.description}
+                      </p>
+                    ) : null}
                     <p className="text-xs text-zinc-500 mt-1">
                       {s.watchAccounts.map((a) => `@${a}`).join(", ")}
                     </p>

@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld-safe";
 import { LEGAL } from "@/lib/legal-config";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -38,7 +39,7 @@ export function HomeJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     />
   );
 }

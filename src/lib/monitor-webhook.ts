@@ -7,6 +7,7 @@ import {
 } from "@prisma/client";
 import { prisma } from "./db";
 import { PLAN_WEBHOOK_ACCESS } from "./quota";
+import { assertSafeWebhookUrl } from "./webhook-url-guard";
 
 export interface MonitorWebhookPayload {
   event: "monitor.test" | "monitor.hit";
@@ -246,6 +247,11 @@ export async function sendMonitorWebhook(
     return { success: false, responseTime: 0, error: "Webhook not configured" };
   }
 
+  const urlCheck = await assertSafeWebhookUrl(task.webhookUrl);
+  if (!urlCheck.ok) {
+    return { success: false, responseTime: 0, error: "Webhook URL is not allowed" };
+  }
+
   const body = serializeOutboundBody(task.webhookUrl, payload);
   const timestamp = Math.floor(Date.now() / 1000);
   const signature = await signWebhookPayload(task.webhookSecret, timestamp, body);
@@ -270,6 +276,7 @@ export async function sendMonitorWebhook(
       },
       body,
       signal: controller.signal,
+      redirect: "error",
     });
 
     clearTimeout(timeout);
@@ -277,8 +284,8 @@ export async function sendMonitorWebhook(
     success = res.status >= 200 && res.status < 300;
 
     if (!success) {
-      const text = await res.text().catch(() => "");
-      error = text.slice(0, 500) || `HTTP ${res.status}`;
+      // Do not reflect remote response bodies (SSRF/info leak).
+      error = `HTTP ${res.status}`;
     }
   } catch (err) {
     error = err instanceof Error ? err.message : "Webhook request failed";

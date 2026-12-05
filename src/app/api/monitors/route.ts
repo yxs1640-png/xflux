@@ -10,6 +10,7 @@ import {
   PLAN_MONITOR_MIN_INTERVAL,
   PLAN_WEBHOOK_CONFIGURE,
 } from "@/lib/quota";
+import { assertSafeWebhookUrl } from "@/lib/webhook-url-guard";
 
 function serializeMonitor<T extends {
   webhookUrl: string | null;
@@ -107,16 +108,12 @@ export async function POST(request: NextRequest) {
     if (!PLAN_WEBHOOK_CONFIGURE[user.planTier as PlanTier]) {
       return NextResponse.json({ error: "Webhooks are not available on your plan." }, { status: 403 });
     }
-    try {
-      const parsed = new URL(body.webhookUrl.trim());
-      if (!["http:", "https:"].includes(parsed.protocol)) {
-        return NextResponse.json({ error: "Webhook URL must use http or https" }, { status: 400 });
-      }
-      webhookUrl = parsed.toString();
-      webhookSecret = generateWebhookSecret();
-    } catch {
-      return NextResponse.json({ error: "Invalid webhook URL" }, { status: 400 });
+    const check = await assertSafeWebhookUrl(body.webhookUrl.trim());
+    if (!check.ok) {
+      return NextResponse.json({ error: check.error }, { status: 400 });
     }
+    webhookUrl = check.url;
+    webhookSecret = generateWebhookSecret();
   }
 
   const monitor = await prisma.monitorTask.create({
@@ -225,18 +222,14 @@ export async function PATCH(request: NextRequest) {
       data.webhookUrl = null;
       data.webhookSecret = null;
     } else {
-      try {
-        const parsed = new URL(url);
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-          return NextResponse.json({ error: "Webhook URL must use http or https" }, { status: 400 });
-        }
-        data.webhookUrl = parsed.toString();
-        if (!task.webhookSecret || body.regenerateSecret) {
-          webhookSecretPlain = generateWebhookSecret();
-          data.webhookSecret = webhookSecretPlain;
-        }
-      } catch {
-        return NextResponse.json({ error: "Invalid webhook URL" }, { status: 400 });
+      const check = await assertSafeWebhookUrl(url);
+      if (!check.ok) {
+        return NextResponse.json({ error: check.error }, { status: 400 });
+      }
+      data.webhookUrl = check.url;
+      if (!task.webhookSecret || body.regenerateSecret) {
+        webhookSecretPlain = generateWebhookSecret();
+        data.webhookSecret = webhookSecretPlain;
       }
     }
   }

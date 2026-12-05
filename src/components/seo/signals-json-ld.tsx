@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld-safe";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import type { SignalFeed } from "@/lib/signals/types";
 import type { SignalTopicConfig } from "@/lib/signals/topics";
@@ -7,7 +8,7 @@ function jsonLdScript(data: object) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     />
   );
 }
