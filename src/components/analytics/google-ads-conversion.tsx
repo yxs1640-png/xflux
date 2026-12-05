@@ -15,8 +15,8 @@ declare global {
 }
 
 const PURCHASE_DEDUPE_PREFIX = "xflux_gads_purchase:";
-/** One activation conversion per browser — reuse the Ads “sign-up” conversion label. */
-const ACTIVATION_DEDUPE_KEY = "xflux_gads_activation";
+/** One activation→purchase-label ping per browser (value $1). */
+const ACTIVATION_DEDUPE_KEY = "xflux_gads_activation_purchase";
 
 function hasGtmDebugParam(): boolean {
   if (typeof window === "undefined") return false;
@@ -45,16 +45,26 @@ function fireConversion(
   });
 }
 
+type SignupConversionInput = {
+  email?: string | null;
+};
+
+/** Fire primary Google Ads sign-up conversion on register (volume signal for bidding). */
+export function fireGoogleAdsSignupConversion(input?: SignupConversionInput): void {
+  setEnhancedConversionUserData(input?.email);
+  fireConversion(getGoogleAdsSignupConversionSendTo());
+}
+
 type ActivationConversionInput = {
   email?: string | null;
-  /** monitor | api_test — for future reporting only (not sent to Ads) */
+  /** monitor | api_test */
   via?: string;
 };
 
 /**
- * Fire the primary Google Ads conversion on product activation
- * (first monitor created or first successful onboarding API test).
- * Uses NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL — same action formerly fired on register.
+ * Fire activation on the purchase conversion action with value=1 USD.
+ * Keeps the primary sign-up action clean for learning; purchase action gets a
+ * soft quality signal without waiting for a real $19 charge.
  */
 export function fireGoogleAdsActivationConversion(
   input?: ActivationConversionInput
@@ -63,10 +73,10 @@ export function fireGoogleAdsActivationConversion(
   try {
     if (localStorage.getItem(ACTIVATION_DEDUPE_KEY) === "1") return false;
   } catch {
-    // private mode — still attempt fire without durable dedupe
+    // private mode — still attempt fire
   }
 
-  const sendTo = getGoogleAdsSignupConversionSendTo();
+  const sendTo = getGoogleAdsPurchaseConversionSendTo();
   if (!sendTo) return false;
 
   try {
@@ -76,16 +86,13 @@ export function fireGoogleAdsActivationConversion(
   }
 
   setEnhancedConversionUserData(input?.email);
-  fireConversion(sendTo);
+  const tx = `activation_${input?.via ?? "product"}_${Date.now()}`;
+  fireConversion(sendTo, {
+    value: 1,
+    currency: "USD",
+    transaction_id: tx,
+  });
   return true;
-}
-
-/**
- * @deprecated No-op. Primary Ads conversion now fires on activation
- * via {@link fireGoogleAdsActivationConversion}. Kept so old imports don’t break builds.
- */
-export function fireGoogleAdsSignupConversion(_input?: ActivationConversionInput): void {
-  // Intentionally empty — do not fire on register.
 }
 
 type PurchaseConversionInput = {

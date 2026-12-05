@@ -13,17 +13,9 @@ function buildSendTo(label: string | undefined | null): string | null {
   return `${id}/${trimmed}`;
 }
 
-/**
- * Primary conversion label (Google Ads → Goals).
- * Product fires this on activation (monitor / test API), not on register.
- */
+/** Primary sign-up conversion — fired on register for Ads learning volume. */
 export function getGoogleAdsSignupConversionSendTo(): string | null {
   return buildSendTo(process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL);
-}
-
-/** @deprecated Alias — same label; conversion is activation-timed in the client. */
-export function getGoogleAdsActivationConversionSendTo(): string | null {
-  return getGoogleAdsSignupConversionSendTo();
 }
 
 /** @deprecated Use getGoogleAdsSignupConversionSendTo */
